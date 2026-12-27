@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>0.01% Daily — كل يوم خطوة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#fff7e8,#eef7f1 55%,#eef2ff);color:#24312b;min-height:100vh}
+body.big{font-size:19px}button,input,textarea,select{font:inherit}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 96px}
+.hero{background:linear-gradient(135deg,#ffb86b,#ff8fab 55%,#7fd0c5);color:#fff;border-radius:28px;padding:22px;box-shadow:0 14px 35px #0002}
+.hero h1{margin:0;font-size:2.2rem}.hero p{margin:6px 0 0;opacity:.95}
+.card{background:#ffffffd9;border:1px solid #00000010;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #31513d14}
+h2{margin:0 0 12px;font-size:1.35rem}.muted{color:#68766e}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 20px;background:#2f9e7e;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #2f9e7e44}
+.btn.alt{background:#fff;color:#2f7d67;border:2px solid #2f9e7e55;box-shadow:none}.btn.warn{background:#ff8fab}.btn:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{border:2px solid #d8e4dc;background:#fff;border-radius:999px;padding:11px 16px;cursor:pointer;font-weight:700}
+.chip.on{background:#2f9e7e;color:#fff;border-color:#2f9e7e}
+input[type=text],input[type=number],textarea{width:100%;padding:14px;border:2px solid #d8e4dc;border-radius:16px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cat{border-top:8px solid var(--c)}.cat h3{margin:0;font-size:1.2rem}.bar{height:12px;background:#e7eee9;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:.3s}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed #e1e9e3;cursor:pointer}
+.task input{width:24px;height:24px;accent-color:#2f9e7e;flex:none}.task.done span{text-decoration:line-through;color:#8a968f}
+.min{background:#fff7e8;border-radius:16px;padding:12px;margin-top:10px}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2f9e7e calc(var(--p)*1%),#e7eee9 0);flex:none}
+.ring b{background:#fff;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(10px);border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;padding:8px 10px;border-radius:16px;font-weight:800;color:#68766e;cursor:pointer}
+nav button.on{background:#dff3ea;color:#20755c}
+.sec{display:none}.sec.on{display:block}.faces button{font-size:2rem;border:2px solid #e3ebe5;background:#fff;border-radius:20px;padding:8px 14px;cursor:pointer}
+.faces button.on{border-color:#ffb86b;background:#fff3df;transform:scale(1.06)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.dot{aspect-ratio:1;border-radius:50%;background:#e7eee9;display:grid;place-items:center;font-size:.72rem}
+.dot.done{background:#7fd0a5;color:#fff;font-weight:800}.dot.today{outline:3px solid #ffb86b}
+.breathe{width:130px;height:130px;margin:18px auto;border-radius:50%;background:radial-gradient(circle,#bfe9dc,#7fd0c5);display:grid;place-items:center;color:#fff;font-weight:900;animation:b 8s ease-in-out infinite}
+@keyframes b{0%,100%{transform:scale(.82)}50%{transform:scale(1.08)}}
+.stepdots{text-align:center;letter-spacing:6px;color:#2f9e7e;font-size:1.2rem}
+.toast{position:fixed;bottom:92px;right:50%;transform:translateX(50%);background:#24312b;color:#fff;padding:12px 20px;border-radius:999px;display:none;z-index:9;max-width:92vw;text-align:center}
+.tree{font-size:5rem;text-align:center;line-height:1.2}.capsule{font-size:1.25rem;line-height:1.9}
+@media(max-width:480px){.hero h1{font-size:1.9rem}nav button{font-size:.9rem;padding:8px 6px}}
+/* ماي داي — أسمر في أزرق شيك */
+body{background:radial-gradient(900px 500px at 85% -10%,#1d4e89 0,transparent 55%),radial-gradient(700px 450px at 0 110%,#123a6b 0,transparent 55%),linear-gradient(180deg,#050b18,#081426 55%,#050b18);color:#eaf2ff}
+body::before{content:"✦  ·  ✧   ·    ✦     ·  ✧  ·     ✦    ·   ✧";position:fixed;inset:0;color:#9fd0ff55;font-size:14px;letter-spacing:38px;line-height:3.2;pointer-events:none;overflow:hidden}
+.hero{background:linear-gradient(135deg,#0b2447,#123f7d 55%,#1b6ac9);border:1px solid #6db3ff55;box-shadow:0 18px 45px #000a,0 0 0 1px #ffffff10 inset}
+.card{background:linear-gradient(160deg,#0d1d38f2,#0a1629f2);border:1px solid #6db3ff2e;color:#eaf2ff;box-shadow:0 14px 34px #0009}
+.muted{color:#a9bedd}.btn{background:linear-gradient(135deg,#2f8cff,#37d0c4);box-shadow:0 8px 22px #2f8cff55;color:#fff}
+.btn.alt{background:#0d1d38;color:#9fd0ff;border-color:#6db3ff66}.btn.warn{background:linear-gradient(135deg,#35507a,#1b6ac9)}
+.chip{background:#0d1d38;color:#dbeafe;border-color:#6db3ff44}.chip.on{background:linear-gradient(135deg,#2f8cff,#37d0c4);border-color:transparent;color:#fff}
+input[type=text],input[type=number],textarea{background:#081426;color:#eaf2ff;border-color:#6db3ff44}
+.bar{background:#ffffff1c}.task{border-top-color:#ffffff1c}.task.done span{color:#7f96b8}
+.min{background:#12294d}.ring{background:conic-gradient(#37d0c4 calc(var(--p)*1%),#ffffff22 0)}
+.ring b{background:#0d1d38;color:#fff}
+nav{background:#060f20f5;border-top-color:#6db3ff33}nav button{color:#a9bedd}nav button.on{background:#173a6b;color:#fff}
+.faces button{background:#0d1d38;border-color:#6db3ff44}.faces button.on{background:#173a6b;border-color:#37d0c4}
+.dot{background:#ffffff1c;color:#a9bedd}.dot.done{background:linear-gradient(135deg,#2f8cff,#37d0c4)}.dot.today{outline-color:#ffd166}
+.toast{background:#eaf2ff;color:#081426}
+.moon{font-size:3.2rem;filter:drop-shadow(0 0 18px #ffd166aa);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bubble{background:#ffffff14;border:1px solid #6db3ff44;border-radius:20px;padding:14px 16px;line-height:1.9}
+.challenge{background:linear-gradient(135deg,#173a6b,#0d2b52);border:1px dashed #6db3ff88;border-radius:20px;padding:16px;text-align:center}
+.timer{font-size:2.6rem;font-weight:900;text-align:center;letter-spacing:2px}
+.city{font-size:1.7rem;text-align:center;letter-spacing:4px;line-height:1.8}
+details.card{padding:0;overflow:hidden}details.card summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:900;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
+details.card summary::-webkit-details-marker{display:none}details.card .inside{padding:0 18px 16px}
+.compact .card{margin:10px 0}.hero{padding:18px 22px}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(700px 420px at 50% 20%,#1d4e89 0,transparent 60%),linear-gradient(180deg,#050b18,#0a1c38);transition:opacity .6s,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-moon{font-size:6rem;filter:drop-shadow(0 0 34px #ffd166cc);animation:splashMoon 1.6s ease both}
+.splash-name{font-size:3rem;font-weight:900;letter-spacing:1px;animation:fadeUp .9s .25s ease both}
+.splash-sub{color:#a9bedd;font-size:1.1rem;animation:fadeUp .9s .45s ease both}
+.splash-bar{width:170px;height:6px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:14px}
+.splash-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f8cff,#37d0c4);animation:load 1.5s ease forwards}
+@keyframes splashMoon{0%{transform:translateY(46px) scale(.7);opacity:0}60%{opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes load{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card,.hero{animation:fadeUp .55s ease both}
+.grid .card:nth-child(2){animation-delay:.07s}.grid .card:nth-child(3){animation-delay:.14s}
+.grid .card:nth-child(4){animation-delay:.21s}.grid .card:nth-child(5){animation-delay:.28s}
+.grid .card:nth-child(6){animation-delay:.35s}.grid .card:nth-child(7){animation-delay:.42s}
+.grid .card:nth-child(8){animation-delay:.49s}
+.btn,.chip,nav button,.faces button{transition:transform .15s,background .25s,border-color .25s}
+.btn:active,.chip:active,nav button:active{transform:scale(.94)}
+.chip.on{box-shadow:0 6px 18px #2f8cff55}
+nav button.on{box-shadow:0 6px 18px #2f8cff44}
+.bar i{transition:width .7s cubic-bezier(.22,1,.36,1)}
+details.card summary:active{opacity:.75}
+input:focus,textarea:focus{outline:none;border-color:#37d0c4;box-shadow:0 0 0 4px #37d0c433}
+.rings-logo{animation:spinSlow 24s linear infinite;flex:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.splash-rings{animation:splashMoon 1.6s ease both;filter:drop-shadow(0 0 26px #2f8cff66)}
+.splash-labels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s .6s ease both}
+.splash-labels span{border:1.5px solid;border-radius:99px;padding:5px 16px;font-weight:800;background:#0d2040}
+.ring-row{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px;margin:9px 0}
+.ring-row b{font-size:1rem}.ring-row .bar{margin:0}
+.skyline{display:flex;align-items:flex-end;gap:7px;height:108px;margin:14px 4px 4px}
+.bld{flex:1;background:linear-gradient(180deg,#12315e,#0a1c38);border:1.5px solid #2f5f9e;border-radius:8px 8px 0 0;
+ display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 8px;align-content:start}
+.win{height:11px;border-radius:3px;background:#ffffff14}.win.on{background:#ffd166;box-shadow:0 0 8px #ffd166aa}
+.wrap{max-width:560px;padding:14px 14px 110px}
+.hero{padding:16px 18px;border-radius:24px;margin:10px 0}
+.hero h1{font-size:1.45rem;margin:0 0 4px}
+.card{padding:16px 18px;border-radius:24px;margin:12px 0}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+.btn{padding:11px 18px;border-radius:99px}
+.topbar{display:flex;align-items:center;gap:14px}
+.topbar .grow{flex:1;min-width:0}
+.topbar h1{font-size:1.35rem;margin:0}
+.daychip{display:inline-block;background:#2f8cff33;border:1px solid #2f8cff88;color:#bcd8ff;
+ border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:800;margin-top:5px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.tile{background:linear-gradient(160deg,#10264a,#0a1c38);border:1.5px solid;border-radius:22px;padding:15px 16px;
+ animation:fadeUp .55s ease both}
+.tile .tname{font-weight:900;font-size:1.05rem}
+.tile .tpct{font-size:1.9rem;font-weight:900;line-height:1.15}
+.tile .bar{margin:8px 0 2px}
+.guide-btns{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;margin-top:14px}
+.guide-btns .btn{padding:13px 6px;font-size:1rem}
+.bubble{padding:13px 16px;border-radius:18px}
+.moon{font-size:2.6rem}
+details.card summary{padding:14px 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0}
+.stat{background:linear-gradient(160deg,#10264a,#0a1c38);border:1.5px solid #2f5f9e66;border-radius:22px;
+ padding:13px 8px;text-align:center;animation:fadeUp .55s ease both}
+.stat .num{font-size:1.85rem;font-weight:900;color:#ffd166;line-height:1.15}
+.stat .lbl{color:#a9bedd;font-size:.88rem;font-weight:700}
+.dot.p25{background:#173a5e}.dot.p50{background:#1d5f9e;color:#fff}
+.dot.p75{background:#2f8cff;color:#fff;font-weight:800}.dot.p100{background:#ffd166;color:#111;font-weight:900}
+.tree-wrap{text-align:center;padding:6px 0 0}
+.canopy{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;max-width:300px;margin:0 auto}
+.leaf{aspect-ratio:1;border-radius:60% 4px 60% 4px;background:#ffffff12;border:1.5px solid #ffffff22;
+ display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#7d93b5;transition:all .6s}
+.leaf.on{background:linear-gradient(140deg,#37d0c4,#2f8cff);color:#fff;font-weight:900;border-color:#37d0c4;
+ box-shadow:0 0 14px #37d0c488;animation:leafPulse 2.6s ease-in-out infinite}
+@keyframes leafPulse{50%{box-shadow:0 0 24px #37d0c4cc}}
+.trunk{width:16px;height:52px;margin:6px auto 0;border-radius:6px;background:linear-gradient(180deg,#8a5a33,#5d3b1e)}
+details.enc{margin:10px 0}details.enc summary{padding:13px 16px;font-size:1rem}
+/* My Zone 4.0 — أسلوب الفجر */
+body{background:radial-gradient(800px 480px at 90% -10%,#6d4bd866 0,transparent 55%),
+ radial-gradient(700px 500px at -10% 30%,#0e7c8666 0,transparent 55%),
+ radial-gradient(600px 420px at 50% 115%,#b7791f44 0,transparent 55%),
+ linear-gradient(180deg,#04060f,#070d1f 55%,#04060f)}
+.card,.tile{background:linear-gradient(160deg,#ffffff14,#ffffff08);backdrop-filter:blur(14px);
+ border:1px solid #ffffff22;border-radius:28px;box-shadow:0 18px 40px #000a}
+.hero{background:linear-gradient(135deg,#1b2a6b,#0e7c86 60%,#37d0c4);border:1px solid #ffffff33;border-radius:32px}
+.btn{background:linear-gradient(135deg,#37d0c4,#2f8cff 55%,#6d4bd8);border-radius:99px;
+ box-shadow:0 10px 26px #2f8cff55}
+.chip{border-radius:99px;background:#ffffff10;border-color:#ffffff2a}
+.chip.on{background:linear-gradient(135deg,#37d0c4,#6d4bd8)}
+nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:99px;
+ background:#0a1226e8;backdrop-filter:blur(18px);border:1px solid #ffffff2a;
+ box-shadow:0 18px 44px #000c;padding:7px}
+nav button{border-radius:99px;flex:1}
+nav button.on{background:linear-gradient(135deg,#37d0c4,#6d4bd8);color:#fff}
+.bubble{background:#ffffff10;border-color:#ffffff26;border-radius:22px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.quick button{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #ffffff22;
+ color:#eaf2ff;border-radius:22px;padding:14px 4px;font-weight:900;cursor:pointer;font-size:.92rem}
+.quick button span{display:block;font-size:1.5rem;margin-bottom:4px}
+.quick button:active{transform:scale(.94)}
+.wrap{padding-bottom:124px}
+h1,h2,h3{letter-spacing:.2px}
+.grid{grid-template-columns:1fr 1fr;gap:11px}
+.grid .card{margin:0;padding:14px}
+.grid .card h3{margin:4px 0;font-size:1.02rem}
+.grid .card .muted{font-size:.86rem;line-height:1.5}
+*{animation:none!important;transition:none!important}
+#splash{display:none!important}
+
+.big-ring{width:170px;height:170px;border-radius:50%;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#123a6e,#081831);border:6px solid #2f8cff;box-shadow:0 0 44px #2f8cff55}
+.big-ring b{font-size:2.6rem;line-height:1}.big-ring span{color:#a9bedd;font-size:.9rem}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-tile{border-radius:20px;padding:16px;background:linear-gradient(160deg,#10294f,#0a1c38);border:1.5px solid #ffffff22;cursor:pointer;text-align:right;color:#fff;font:inherit}
+.cat-tile .ic{font-size:2rem}.cat-tile h3{margin:6px 0 2px}.cat-tile .pc{font-size:1.4rem;font-weight:900}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px}
+.hscroll .place{min-width:128px;border-radius:20px;padding:16px;background:linear-gradient(160deg,#10294f,#0a1c38);border:1.5px solid #ffffff22;cursor:pointer;color:#fff;font:inherit;text-align:right}
+.hscroll .place .ic{font-size:2rem}
+.next-step{border:2px solid #37d0c488;background:linear-gradient(160deg,#0d2b3a,#0a1c38)}
+
+/* 0.01% Daily — هادئ */
+body{background:linear-gradient(180deg,#F7F9FC,#F1F4F9);color:#14203A}
+body::before{display:none}
+.wrap{max-width:440px;padding:0 20px 110px}
+.hero{background:radial-gradient(130% 95% at 100% 0%,#E3EBFA 0,rgba(227,235,250,0) 62%),linear-gradient(160deg,#FFFFFF,#FBFCFE);border:1px solid #E1E7F0;border-radius:22px;box-shadow:0 1px 2px rgba(20,32,58,.05),0 22px 44px -32px rgba(20,32,58,.30);color:#14203A;text-align:right!important}
+.card,.tile,.stat{background:linear-gradient(160deg,#FFFFFF,#FBFCFE);border:1px solid #E1E7F0;border-radius:22px;box-shadow:0 1px 2px rgba(20,32,58,.05),0 22px 44px -32px rgba(20,32,58,.30);color:#14203A;backdrop-filter:none}
+.muted{color:#5B6B85}.btn{background:#2563EB;box-shadow:0 10px 22px -14px #2563EB;color:#fff;border-radius:16px}
+.btn.alt{background:#EFF3F9;color:#2563EB;border:1px solid #DFE6EF}.btn.warn{background:#EAF1FE;color:#2563EB;border:1px solid #D3E0F6}
+.chip{background:#fff;color:#14203A;border:1px solid #E1E7F0;border-radius:99px}.chip.on{background:#2563EB;color:#fff;border-color:#2563EB;box-shadow:none}
+input[type=text],input[type=number],input[type=password],textarea{background:#fff;color:#14203A;border:1px solid #E1E7F0;border-radius:16px}
+.bar{background:#E9EEF5}.task{border-top-color:#EDF1F6}.task.done span{color:#8492A8}.min{background:#F5F1E6}
+nav{background:#FFFFFF;border:1px solid #E1E7F0;box-shadow:0 18px 44px -24px rgba(20,32,58,.35)}
+nav button{color:#8492A8}nav button.on{background:#EAF1FE;color:#2563EB;box-shadow:none}
+.faces button{background:#fff;border-color:#E1E7F0}.faces button.on{background:#EAF1FE;border-color:#2563EB}
+.bubble{background:#EAF1FE;border:1px solid #D3E0F6;color:#14203A}
+.daychip{background:#EAF1FE;border-color:#D3E0F6;color:#2563EB}
+.stat .num{color:#2563EB}.stat .lbl{color:#5B6B85}
+.big-ring{width:118px;height:118px;border:0;box-shadow:none;margin:0}
+.big-ring>div{background:#fff!important;width:100px!important;height:100px!important}
+.big-ring b{font-size:1.7rem;color:#14203A}.big-ring span{color:#5B6B85}
+.cat-tile,.hscroll .place{background:#fff;border:1px solid #E1E7F0;color:#14203A;border-radius:22px;box-shadow:0 1px 2px rgba(20,32,58,.05)}
+.next-step{border:1px solid #D3E0F6;background:linear-gradient(160deg,#FFFFFF,#F2F7FF)}
+.capsule{color:#14203A}.dot{background:#E9EEF5;color:#5B6B85}
+.leaf{background:#F2F5FA;border-color:#E1E7F0;color:#8492A8}.leaf.on{background:#2563EB;border-color:#2563EB;box-shadow:none}
+.bld{background:#EDF1F7;border-color:#D3E0F6}.win{background:#DCE3ED}.win.on{background:#2563EB;box-shadow:none}
+.challenge{background:#EAF1FE;border-color:#D3E0F6;color:#14203A}
+.toast{background:#14203A;color:#F5F1E6}
+.brandbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 12px}
+.brandbar .mark{width:36px;height:36px;border-radius:13px;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:18px}
+.brandbar .word{font-weight:800;letter-spacing:.3px}
+.avatar{width:48px;height:48px;border-radius:16px;border:3px solid #2563EB;background:#EAF1FE;display:grid;place-items:center;font-size:19px;font-weight:800;color:#2563EB;flex:none}
+
+html,body{overflow-x:hidden;max-width:100vw}
+.hero{overflow:hidden}.hero .row{flex-wrap:wrap}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{padding:10px 4px;min-width:0}.stat .num{font-size:1.35rem}.stat .lbl{font-size:.78rem;line-height:1.4}
+.big-ring{margin:10px auto}
+.faces{justify-content:center}.faces button{font-size:1.6rem;padding:6px 10px}
+.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* اسمر في ازرق هادي */
+body{background:linear-gradient(180deg,#0A1020,#060A14 58%,#03060D);color:#F5F1E6}
+.hero{background:radial-gradient(130% 95% at 100% 0%,#12203A 0,rgba(18,32,58,0) 62%),linear-gradient(160deg,#111A2B,#0A0F19);border-color:#24344D;color:#F5F1E6}
+.card,.tile,.stat,.cat-tile,.hscroll .place{background:linear-gradient(160deg,#111A2B,#0A0F19);border-color:#24344D;color:#F5F1E6}
+.muted{color:#B9C2D0}.btn{background:#2563EB}.btn.alt{background:#131C2B;color:#4C8DFF;border-color:#24344D}
+.btn.warn{background:#101A2C;color:#4C8DFF;border-color:#1E2E47}
+.chip{background:#0A0F19;color:#F5F1E6;border-color:#24344D}.chip.on{background:#2563EB;border-color:#2563EB}
+input[type=text],input[type=number],input[type=password],textarea{background:#060A14;color:#F5F1E6;border-color:#24344D}
+.bar{background:#1A2436}.task{border-top-color:#141E30}.min{background:#101A2C}
+nav{background:#0A0F19;border-color:#24344D}nav button{color:#7E8AA0}nav button.on{background:#101A2C;color:#4C8DFF}
+.bubble{background:#101A2C;border-color:#1E2E47;color:#F5F1E6}
+.daychip{background:#101A2C;border-color:#1E2E47;color:#4C8DFF}
+.stat .num{color:#4C8DFF}.stat .lbl{color:#B9C2D0}
+.big-ring>div{background:#0A0F19!important}.big-ring b{color:#F5F1E6}.big-ring span{color:#B9C2D0}
+.next-step{background:linear-gradient(160deg,#111A2B,#0A1424);border-color:#1E2E47}
+.capsule{color:#F5F1E6}.avatar{background:#101A2C;color:#4C8DFF;border-color:#2563EB}
+.brandbar .mark{background:#2563EB}
+.leaf{background:#0C1421;border-color:#1E2E47}.bld{background:#0A1424;border-color:#1E2E47}
+
+/* الوقت بيتلون */
+body.t-dawn{background:linear-gradient(180deg,#1B2A4A,#0A1020 60%,#060A14)}
+body.t-morning{background:linear-gradient(180deg,#3A2E1A,#14101E 55%,#0A0F19)}
+body.t-noon{background:linear-gradient(180deg,#12325E,#0A1424 55%,#060A14)}
+body.t-afternoon{background:linear-gradient(180deg,#3D2A18,#171021 55%,#0A0F19)}
+body.t-sunset{background:linear-gradient(180deg,#3B2145,#1B1430 55%,#0A0F19)}
+body.t-night{background:linear-gradient(180deg,#0A1020,#060A14 58%,#03060D)}
+#welcome{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#12203A,#03060D 70%);color:#F5F1E6;padding:24px}
+#welcome h1{font-size:2.2rem;margin:10px 0}#welcome .slogan{color:#4C8DFF;font-weight:800;font-size:1.15rem}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="0.01% Daily">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+</head>
+<body>
+<div id="splash"><svg class="splash-rings" width="230" height="230" viewBox="0 0 200 200" fill="none">
+<circle cx="100" cy="100" r="88" stroke="#37d0c4" stroke-width="9" stroke-linecap="round" stroke-dasharray="470 83" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="70" stroke="#ffd166" stroke-width="9" stroke-linecap="round" stroke-dasharray="360 80" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="52" stroke="#60a5fa" stroke-width="9" stroke-linecap="round" stroke-dasharray="255 72" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="34" stroke="#f472b6" stroke-width="9" stroke-linecap="round" stroke-dasharray="155 59" transform="rotate(-90 100 100)"/>
+<path d="M112 78a26 26 0 1 0 14 40 21 21 0 0 1-14-40z" fill="#ffd166"/></svg><div class="splash-name" dir="ltr">0.01% Daily</div>
+<div class="splash-sub">كل يوم خطوة</div><div class="splash-labels"><span style="color:#37d0c4;border-color:#37d0c4">جسدي</span><span style="color:#ffd166;border-color:#ffd166">قلبي</span><span style="color:#60a5fa;border-color:#60a5fa">عقلي</span><span style="color:#f472b6;border-color:#f472b6">حياتي</span></div><div class="splash-bar"><i></i></div></div>
+<div class="wrap" id="app"></div>
+<nav id="nav" style="display:none"></nav>
+<div class="toast" id="toast"></div>
+<script>
+const CATS={
+ deen:{icon:'🕌',name:'عبادتي',color:'#8fd0c5',tag:'صلاة وقرآن وأذكار على قدّك',min:'صلّي فرض واحد وسبّح ٣٣ مرة',tasks:['الصلوات الخمس','ورد قرآن صغير','أذكار الصباح','أذكار المساء','استغفار ١٠٠ مرة']},
+ health:{icon:'🌿',name:'صحتي',color:'#c39ae0',tag:'أكل ومية ونوم وعناية بنفسك',min:'اشرب مية وكُل وجبة كويسة',tasks:['مية كفاية طول اليوم','وجبة صحية واحدة','عناية بنفسي ولبس نضيف','أبعد عن الموبايل قبل النوم','أنام في معادي']},
+ move:{icon:'🚶',name:'حركتي',color:'#7fd08a',tag:'مشي أو بيت أو جيم، زي ما تحب',min:'مشي ١٠ دقايق أو إطالات خفيفة',tasks:['مشي ٢٠ دقيقة','تمرين في البيت أو الجيم','إطالات ١٠ دقايق','أطلع السلم على رجلي','حركة خفيفة بعد الأكل']},
+ learn:{icon:'💡',name:'أتعلّم',color:'#e7c66a',tag:'معلومة أو مهارة أو قراءة',min:'اقرأ صفحة واحدة أو معلومة واحدة',tasks:['قراءة ١٠ دقايق','معلومة جديدة النهاردة','أتعلم مهارة صغيرة','أراجع اللي اتعلمته امبارح','أكتب فكرة عجبتني']},
+ english:{icon:'🇬🇧',name:'إنجلش',color:'#7ab8e7',tag:'كلمات وسماع ونطق بالراحة',min:'راجع ٥ كلمات بس',tasks:['٥ كلمات جديدة','سماع ١٠ دقايق','نطق وتكرار ١٠ دقايق','قراءة قصيرة','مراجعة كلمات امبارح']},
+ read:{icon:'📚',name:'قراءتي',color:'#f2a65a',tag:'كتابك صاحبك كل يوم',min:'صفحة واحدة بس',tasks:['قراءة ١٥ دقيقة','ألخّص اللي قريته في سطر','كلمة أو جملة عجبتني','أكمل من العلامة','قراءة قبل النوم']},
+ work:{icon:'💼',name:'شغلي',color:'#6aa8d8',tag:'أهم حاجة الأول، من غير توهان',min:'خلّص أصغر مهمة عندك',tasks:['أهم مهمة النهاردة','ساعة تركيز من غير موبايل','أرد على الرسايل المهمة','أرتب مكتبي أو ملفاتي','أجهز لبكرة في ٥ دقايق']},
+ study:{icon:'🎓',name:'مذاكرتي',color:'#8f9fe8',tag:'حبة صغيرين كل يوم يكسبوا',min:'راجع درس واحد ١٠ دقايق',tasks:['مذاكرة ٢٥ دقيقة','مراجعة درس قديم','حل أسئلة','تلخيص في صفحة','أسأل عن اللي مش فاهمه']},
+ home:{icon:'🏠',name:'بيتي',color:'#e8a2bf',tag:'بيت أروق، بالراحة',min:'رتّب ركن واحد صغير',tasks:['ترتيب ١٥ دقيقة','غسيل أو مطبخ','أجهز أكل النهاردة','أصلّح حاجة صغيرة','أرمي اللي مش محتاجه']},
+ family:{icon:'❤️',name:'عيلتي وصحابي',color:'#ff8fab',tag:'الناس اللي بنحبهم يستاهلوا وقت',min:'ابعت رسالة حلوة لحد بتحبه',tasks:['أكلم حد من عيلتي','أسأل على صاحب','وقت مع ولادي أو أهلي','أقول شكرًا لحد','أعمل خير صغير لحد']},
+ mind:{icon:'🧘',name:'نفسيتي',color:'#9ad0c2',tag:'هدوء وامتنان ونَفَس عميق',min:'خد ٥ أنفاس عميقة واشكر ربنا على نعمة',tasks:['وقت هادي من غير موبايل','أكتب ٣ نعم ممتن لها','تنفس عميق ٥ دقايق','مشي في الهوا','أبعد عن الأخبار شوية']},
+ money:{icon:'💰',name:'فلوسي',color:'#a8c686',tag:'مصروفك تحت عينك',min:'اكتب صرفت إيه النهاردة',tasks:['أسجل مصروفي','أحوش مبلغ صغير','ما اشتريش حاجة مش محتاجها','أراجع اشتراكاتي','أخطط لمصروف بكرة']},
+ hobby:{icon:'🎨',name:'هوايتي',color:'#f4b8c1',tag:'الحاجة اللي بتفرحك ليها مكان',min:'١٠ دقايق بس من هوايتك',tasks:['أمارس هوايتي ٢٠ دقيقة','أتعلم حاجة جديدة فيها','أشارك شغلي مع حد','أجهز أدواتي','أستمتع من غير ما أقارن نفسي بحد']},
+ sleep:{icon:'😴',name:'نومي',color:'#7f8fc9',tag:'نومك أساس يومك كله',min:'نام بدري ربع ساعة',tasks:['أصحى في معادي','شمس وهوا الصبح','قلل كافيين آخر اليوم','روتين هادي قبل النوم','أسجل نمت كام ساعة']}
+};
+const CAPS=['خطوات صغيرة بتكسب. اعمل أصغر حاجة دلوقتي.','تقدم، مش كمال. يومك مش لازم يبقى مثالي.','قارن نفسك بامبارح، مش بالناس.','لو تعبان، اعمل الحد الأدنى. ده مش فشل، ده ذكاء.','اشكر ربنا على نعمة واحدة النهاردة.','كل يوم بيتحسب، حتى اليوم الصغير.','العادة قبل الحماس. صغّر المهمة وهتكمل.','انت بتبني نفسك، يوم ورا يوم.'];
+let S=JSON.parse(localStorage.getItem('myday_v1')||'{}');
+S=Object.assign({checks:{},lowChecks:{},mood:{},journal:{},meds:[],water:{},sleepLog:{},doctor:[],letter:'',recovery:null,reminders:{},interests:[],readDone:{},ritual:{},pin:'',lowDate:null,aiKey:'',chat:[],victories:[],strongLetter:'',planWord:''},S);
+S.checks=S.checks||{};S.lowChecks=S.lowChecks||{};S.mood=S.mood||{};S.journal=S.journal||{};
+S.recovery=S.recovery||null;S.reminders=S.reminders||{morning:true,noon:true,night:true};S.interests=S.interests||null;S.readDone=S.readDone||{};S.ritual=S.ritual||{};S.pin=S.pin||'';S.meds=S.meds||[];S.water=S.water||{};S.sleepLog=S.sleepLog||{};S.doctor=S.doctor||{};
+let recUnlocked=false,relConfirm=false,place='clinic',explain=false,funIdx=0,labIdx=0,recHabit='',urge=false;
+let step=0,draft={name:'',age:'',style:'',needs:[],cats:[],duration:90};
+const $=id=>document.getElementById(id);
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
+function save(){localStorage.setItem('myday_v1',JSON.stringify(S))}
+function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayPct(k=today()){
+ if(!S.profile)return 0;let tot=0,done=0;
+ S.profile.cats.forEach(id=>{if(S.low&&k===today()){tot++;if((S.lowChecks[k]||{})[id])done++}
+ else{tot+=CATS[id].tasks.length;done+=((S.checks[k]||{})[id]||[]).filter(Boolean).length}});
+ return tot?Math.round(done/tot*100):0}
+function journeyPct(){if(!S.profile)return 0;
+ const start=new Date(S.profile.start+'T00:00:00'),now=new Date(today()+'T00:00:00');
+ const days=Math.max(1,Math.min(S.profile.duration,Math.floor((now-start)/864e5)+1));
+ let sum=0;for(let i=0;i<days;i++){const d=new Date(start);d.setDate(d.getDate()+i);sum+=dayPct(dstr(d))}
+ return Math.round(sum/days)}
+function totalSteps(){let n=0;Object.values(S.checks).forEach(day=>Object.values(day).forEach(a=>n+=(a||[]).filter(Boolean).length));
+ Object.values(S.lowChecks).forEach(day=>n+=Object.values(day).filter(Boolean).length);return n}
+const RINGS=[
+ ['جسدي','#37d0c4',['health','move','sleep']],
+ ['قلبي','#ffd166',['deen','mind']],
+ ['عقلي','#60a5fa',['learn','english','read','study','hobby']],
+ ['حياتي','#f472b6',['work','home','family','money']]];
+function ringPct(r){const ids=r[2].filter(id=>S.profile&&S.profile.cats.includes(id));
+ return ids.length?Math.round(ids.reduce((a,id)=>a+catPct(id),0)/ids.length):0}
+function ringsLogo(size){return `<svg class="rings-logo" width="${size}" height="${size}" viewBox="0 0 200 200" fill="none">
+<circle cx="100" cy="100" r="88" stroke="#37d0c4" stroke-width="13" stroke-linecap="round" stroke-dasharray="470 83" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="66" stroke="#ffd166" stroke-width="13" stroke-linecap="round" stroke-dasharray="340 75" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="44" stroke="#60a5fa" stroke-width="13" stroke-linecap="round" stroke-dasharray="215 62" transform="rotate(-90 100 100)"/>
+<path d="M112 74a30 30 0 1 0 16 46 24 24 0 0 1-16-46z" fill="#ffd166"/></svg>`}
+function ringTiles(){const icons=['🏥','🌳','🔬','🏠'];
+ return `<div class="dash">${RINGS.map((r,i)=>{const p=ringPct(r);
+ return `<div class="tile" style="border-color:${r[1]}66"><div class="row" style="justify-content:space-between">
+ <span class="tname" style="color:${r[1]}">${icons[i]} ${r[0]}</span><span class="tpct">${p}%</span></div>
+ <div class="bar"><i style="width:${p}%;background:${r[1]}"></i></div></div>`}).join('')}</div>`}
+function ringBars(){return `<div class="card"><h2>دوايرك الأربع ⭕</h2>
+${RINGS.map(r=>{const p=ringPct(r);return `<div class="ring-row"><b style="color:${r[1]}">${r[0]}</b>
+<div class="bar"><i style="width:${p}%;background:${r[1]}"></i></div><span>${p}%</span></div>`}).join('')}
+<p class="muted">الدوائر بتتكلم مع بعض: نومك ومزاجك وصحتك بيظبطوا خطوة نور.</p></div>`}
+function catPct(id){let k=today();if(S.low)return (S.lowChecks[k]||{})[id]?100:0;
+ return Math.round(((S.checks[k]||{})[id]||[]).filter(Boolean).length/CATS[id].tasks.length*100)}
+
+/* ---------- onboarding ---------- */
+function onboard(){
+ $('nav').style.display='none';document.body.classList.remove('big');
+ const dots='<div class="bar" style="margin:16px 2px"><i style="width:'+((step+1)*25)+'%;background:linear-gradient(90deg,#2f8cff,#37d0c4)"></i></div>';
+ let h='<div class="hero" style="text-align:center"><h1 dir="ltr">0.01% Daily 🌙</h1><p style="font-size:1.3rem;font-weight:900;color:#37d0c4">كل يوم خطوة</p><p>خطوة صغيرة النهاردة، نسخة أحسن بكرة.</p></div>'+dots;
+ if(step===0)h+=`<div class="card"><h2>أهلًا بيك 👋 اسمك إيه؟</h2>
+  <p class="muted">عشان نناديك باسمك ونخلي اليوم شبهك.</p>
+  <input type="text" id="nm" placeholder="اكتب اسمك الحلو هنا" value="${esc(draft.name)}" oninput="draft.name=this.value">
+  <h2 style="margin-top:22px">وعمرك كام سنة؟</h2><p class="muted">عشان نظبط الكلام وحجم الخط على قدّك.</p>
+  <div class="chips">${['أقل من ١٣','١٣ – ١٨','١٩ – ٣٥','٣٦ – ٥٥','أكتر من ٥٥'].map(a=>`<button class="chip ${draft.age===a?'on':''}" onclick="draft.name=document.getElementById('nm').value;draft.age='${a}';onboard()">${a}</button>`).join('')}</div>
+  <p style="margin-top:22px"><button class="btn" onclick="next1()">يلا بينا ←</button></p></div>`;
+ if(step===1)h+=`<div class="card"><h2>حابب يومك يمشي إزاي يا ${esc(draft.name)}؟ 🌤️</h2>
+  <div class="chips">${[['هادي','🌿 يوم هادي على مهلي'],['منظم','🧭 يوم منظم ومرتب'],['إنجاز','🚀 يوم مليان إنجاز'],['طاقتي','🔋 على قد طاقتي كل يوم']].map(x=>`<button class="chip ${draft.style===x[0]?'on':''}" onclick="draft.style='${x[0]}';onboard()">${x[1]}</button>`).join('')}</div>
+  <p class="muted">مفيش إجابة صح وغلط، اختار اللي شبهك.</p>
+  <h2 style="margin-top:22px">انت محتاج التطبيق في إيه؟ 💡</h2>
+  <p class="muted">اختار اللي يناسبك، وعلى أساسه التطبيق هيتشكل عليك انت.</p>
+  <div class="chips">${[['ديني','🕌 ديني وقرآني'],['صحتي','🏃 صحتي وجسمي'],['التعافي','🌱 التعافي من عادة'],['العلم','📚 العلم والقراءة'],['نفسيتي','🫂 نفسيتي وهدوئي'],['شغلي','💼 شغلي وفلوسي']].map(x=>`<button class="chip ${(draft.needs||[]).includes(x[0])?'on':''}" onclick="togNeed('${x[0]}')">${x[1]}</button>`).join('')}</div>
+  <div class="row"><button class="btn alt" onclick="step=0;onboard()">رجوع</button>
+  <button class="btn" ${draft.style?'':'disabled'} onclick="step=2;onboard()">كمّل ←</button></div></div>`;
+ if(step===2)h+=`<div class="card"><h2>اختار الحاجات اللي انت عايزها 🎯</h2>
+  <p class="muted">اختار حاجات كتير على قد ما تحب، ودول هيبقوا شاشتك الرئيسية. اخترت ${draft.cats.length} لحد دلوقتي.</p>
+  <div class="chips">${Object.entries(CATS).map(([id,c])=>`<button class="chip ${draft.cats.includes(id)?'on':''}" onclick="togCat('${id}')">${c.icon} ${c.name}</button>`).join('')}</div>
+  <div class="row" style="margin-top:20px"><button class="btn alt" onclick="step=1;onboard()">رجوع</button>
+  <button class="btn" ${draft.cats.length?'':'disabled'} onclick="step=3;onboard()">كمّل ←</button></div></div>`;
+ if(step===3)h+=`<div class="card"><h2>رحلتك هتكون قد إيه؟ 🗺️</h2>
+  <div class="chips">${[[30,'٣٠ يوم 🌱 بداية حلوة'],[90,'٩٠ يوم 🌳 عادة بتتكون'],[182,'١٨٢ يوم 🏆 ست شهور التزام']].map(x=>`<button class="chip ${draft.duration===x[0]?'on':''}" onclick="draft.duration=${x[0]};onboard()">${x[1]}</button>`).join('')}</div>
+  <p class="muted">هتبدأ من النهاردة، وكل يوم صغير هيقربك.</p>
+  <div class="row"><button class="btn alt" onclick="step=2;onboard()">رجوع</button>
+  <button class="btn" onclick="finish()">افتح يومي 🌞</button></div></div>`;
+ $('app').innerHTML=h;
+}
+function next1(){draft.name=$('nm').value.trim();if(!draft.name)return toast('اكتب اسمك الأول يا بطل');if(!draft.age)return toast('اختار عمرك كمان');step=1;onboard()}
+function togNeed(n){draft.needs=draft.needs||[];let i=draft.needs.indexOf(n);
+ const map={'ديني':'deen','صحتي':'health','العلم':'read','نفسيتي':'mind','شغلي':'work'};
+ if(i>=0)draft.needs.splice(i,1);
+ else{draft.needs.push(n);const c=map[n];
+  if(c&&!draft.cats.includes(c))draft.cats.push(c)}
+ onboard()}
+function togCat(id){let i=draft.cats.indexOf(id);
+ if(i>=0)draft.cats.splice(i,1);
+ else draft.cats.push(id)
+ onboard()}
+function finish(){S.profile={...draft,cats:[...draft.cats],needs:[...(draft.needs||[])],start:(S.profile&&S.profile.start)||today()};S.low=false;save();render();toast('أهلًا بيك في 0.01% Daily يا '+draft.name+' 🌞')}
+
+/* ---------- main ---------- */
+let tab='today';
+function timeTheme(){const h=new Date().getHours();
+ if(h>=4&&h<7)return{c:'t-dawn',ic:'🌅',g:'الفجر',msg:'بداية جديدة'};
+ if(h>=7&&h<11)return{c:'t-morning',ic:'🌤️',g:'صباح الخير',msg:'صبح دافي وخطوة جديدة'};
+ if(h>=11&&h<15)return{c:'t-noon',ic:'☀️',g:'نهارك سعيد',msg:'شمس وطاقة'};
+ if(h>=15&&h<18)return{c:'t-afternoon',ic:'🌇',g:'عصر جميل',msg:'لسه فيه وقت لخطوتك'};
+ if(h>=18&&h<21)return{c:'t-sunset',ic:'🌆',g:'مغرب هادي',msg:'وقت الشكر والهدوء'};
+ return{c:'t-night',ic:'🌙',g:'مساء الخير',msg:'ليل هادي وقمر منور'};}
+function applyTheme(){document.body.className=timeTheme().c}
+function showWelcome(){if(!S.profile||sessionStorage.getItem('welcomed'))return;sessionStorage.setItem('welcomed','1');
+ const t=timeTheme();const d=document.createElement('div');d.id='welcome';
+ d.innerHTML=`<div><div style="font-size:64px">${t.ic}</div><h1>أهلًا يا ${esc(S.profile.name)}</h1><p class="slogan">كل يوم 0.01% النهاردة لنسخة أحسن</p><p class="muted">${t.g}.. ${t.msg}</p><button class="btn" onclick="document.getElementById('welcome').remove()">يلا نبدأ خطوة النهاردة</button></div>`;
+ document.body.appendChild(d);}
+function riskCheck(){let n=0;const sl=(S.sleepLog||{})[today()];if(sl&&sl<6)n++;if(['😔','😫'].includes((S.mood||{})[today()]))n++;if(S.recovery&&S.recovery.active&&!(S.recovery.checkins||{})[today()])n++;return n>=2}
+function planDay(w){S.planWord=w;if(w==='تعبان'||w==='مشغول'){S.lowDate=today()}else{S.lowDate=null}save();render();toast(w==='تعبان'?'خففت يومك، الحد الأدنى بس 🫂':w==='مشغول'?'يوم خفيف، خطوة واحدة تكفي':'يوم كامل، يلا بينا 💪')}
+function futureLetter(){const j=journeyPct();alert(`من نسختك بعد سنة:\n\nأهلًا يا ${S.profile.name}، أنا انت بعد سنة. فاكر يوم ما بدأت؟ كنت فاكر 0.01% دي حاجة صغيرة. بص عليك دلوقتي: رحلتك ${j}% وخلصت ${totalSteps()} خطوة. كمّل، أنا مستنيك هنا.`)}
+function voiceVent(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('الصوت مش متاح هنا، اكتبلي');return}const r=new SR();r.lang='ar-EG';r.onresult=e=>{document.getElementById('chatIn').value=e.results[0][0].transcript};r.start();toast('سامعك، اتكلم 🎙️')}
+
+function render(){applyTheme();try{if(S.profile&&window.Android)Android.saveName(S.profile.name)}catch(e){}
+ if(S.low&&S.lowDate!==today()){S.low=false;save()}
+ if(!S.profile)return onboard();
+ document.body.classList.toggle('big',S.profile.age==='أكتر من ٥٥');
+ const tabs=[['today','🏠 الرئيسية'],['cats','⭕ دوايري'],['recovery','🌱 التعافي'],['chat','💬 افضفض'],['me','👤 أنا']];
+ $('nav').style.display='flex';
+ $('nav').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)">${t[1]}</button>`).join('');
+ $('app').innerHTML=({today:vToday,city:vCity,cats:vCats,comfort:vComfort,journey:vJourney,recovery:()=>vRecovery(),chat:vChat,me:vMe})[tab]();
+}
+function greet(){let h=new Date().getHours();return h<12?'صباح الخير':h<18?'نهارك سعيد':'مساء الخير'}
+function catCard(id){
+ const c=CATS[id],k=today(),p=catPct(id);
+ let body;
+ if(S.low){const done=(S.lowChecks[k]||{})[id];
+  body=`<div class="min"><b>🌙 الحد الأدنى لليوم التعبان:</b>
+  <label class="task ${done?'done':''}"><input type="checkbox" ${done?'checked':''} onchange="togLow('${id}',this.checked)"><span>${c.min}</span></label></div>`}
+ else{const arr=(S.checks[k]||{})[id]||[];
+  body=c.tasks.map((t,i)=>`<label class="task ${arr[i]?'done':''}"><input type="checkbox" ${arr[i]?'checked':''} onchange="togTask('${id}',${i},this.checked)"><span>${t}</span></label>`).join('')
+  +`<div class="min muted">🌙 لو تعبان، الحد الأدنى: ${c.min}</div>`}
+ return `<div class="card cat" id="cat-${id}" style="--c:${c.color}"><div class="row" style="justify-content:space-between">
+  <h3>${c.icon} ${c.name}</h3><b>${p}%</b></div><div class="muted">${c.tag}</div>
+  <div class="bar"><i style="width:${p}%"></i></div>${body}</div>`;
+}
+function nextStep(){
+ const k=today();
+ for(const id of S.profile.cats){
+  if(S.low){if(!(S.lowChecks[k]||{})[id])return{id,task:CATS[id].min,low:true}}
+  else{const arr=(S.checks[k]||{})[id]||[];const i=CATS[id].tasks.findIndex((t,j)=>!arr[j]);
+   if(i>=0)return{id,task:CATS[id].tasks[i],i}}}
+ return null}
+function guideCard(){
+ const n=nextStep(),sleep=S.sleepLog[today()];
+ if(!n)return `<div class="card"><div class="row"><div class="moon">🌙</div>
+ <div class="bubble" style="flex:1"><b>نور بيقولك:</b> خلصت كل خطوات النهاردة يا ${esc(S.profile.name)} 🏆
+ ارتاح دلوقتي، ولو حابب تعالى نزور مدينتك.</div></div>
+ <p><button class="btn" onclick="tab='city';render()">🏙️ روح مدينتي</button></p></div>`;
+ const c=CATS[n.id];
+ return `<div class="card"><div class="row"><div class="moon">🌙</div>
+ <div class="bubble" style="flex:1;min-width:210px"><b>نور واخدك من إيدك ✨</b><br>
+ ${sleep&&sleep<6?'نمت '+sleep+' ساعات بس، فالنهاردة هنمشي بالراحة. ':''}
+ <b>خطوتك دلوقتي بس:</b> ${c.icon} ${n.task}
+ ${explain?`<br><span class="muted">🧭 أنا تايه؟ ولا يهمك. دي خطوة صغيرة من دايرة «${c.name}». قولّي وقتك وأنا أظبطهالك:</span>
+ <span class="row" style="margin-top:8px">
+ <button class="chip" onclick="toast('٥ دقايق بس: اعمل أصغر حتة من الخطوة وخلاص 🌱')">٥ دقايق</button>
+ <button class="chip" onclick="toast('ربع ساعة: اعمل الخطوة على مهلك من غير استعجال 🌿')">ربع ساعة</button>
+ <button class="chip" onclick="toast('ساعة: خلّص الخطوة وكمل اللي بعدها يا بطل 💪')">ساعة</button></span>`:''}
+ </div></div>
+ <div class="guide-btns">
+ <button class="btn" onclick="guideDone()">خلصت ✅</button>
+ <button class="btn alt" onclick="explain=!explain;render()">🧭 أنا تايه</button>
+ <button class="btn warn" onclick="guideCant()">🫂 أنا واقع</button>
+ </div></div>`}
+function guideDone(){const n=nextStep();if(!n)return;explain=false;
+ if(n.low)togLow(n.id,true);else togTask(n.id,n.i,true);toast('برافو، خطوة وخلصت 🌟')}
+function guideCant(){explain=false;if(!S.low){S.low=true;S.lowDate=today();save();render();toast('أنا معاك، الحد الأدنى النهاردة يكفي 🫂')}
+ else{tab='comfort';render()}}
+function catCompact(id){
+ const c=CATS[id],k=today(),p=catPct(id);let body;
+ if(S.low){const done=(S.lowChecks[k]||{})[id];
+  body=`<div class="min">🌙 الحد الأدنى: <label class="task ${done?'done':''}"><input type="checkbox" ${done?'checked':''} onchange="togLow('${id}',this.checked)"><span>${c.min}</span></label></div>`}
+ else{const arr=(S.checks[k]||{})[id]||[];
+  body=c.tasks.map((t,i)=>`<label class="task ${arr[i]?'done':''}"><input type="checkbox" ${arr[i]?'checked':''} onchange="togTask('${id}',${i},this.checked)"><span>${t}</span></label>`).join('')}
+ return `<details class="card cat" style="--c:${c.color}"><summary><span>${c.icon} ${c.name}</span><span>${p}% ▾</span></summary>
+ <div class="inside"><div class="bar"><i style="width:${p}%"></i></div>${body}</div></details>`}
+function streakInfo(){let n=0,freeze=false,used=false;
+ for(let i=0;i<365;i++){if(dayPct(daysAgo(i))>0)n++;
+  else if(i===0)continue;
+  else if(!used&&dayPct(daysAgo(i+1))>0){used=true;freeze=true;n++}
+  else break}
+ return{n,freeze,used}}
+function streak(){return streakInfo().n}
+const HABITS=['التدخين','السوشيال ميديا','السهر','السكر والحلويات','القمار','الكسل والتأجيل','العصبية','الأكل الزيادة','الموبايل قبل النوم','القهوة الزيادة','مشاهدة حاجات بتضرك','الكذب','الغيبة','صرف الفلوس بلا حساب','الألعاب الإلكترونية','عادة تانية أكتبها بنفسي'];
+function recDays(){if(!S.recovery)return 0;
+ return Math.max(1,Math.floor((new Date(today())-new Date(S.recovery.start))/864e5)+1)}
+function startRecovery(){const custom=($('recCustom')||{}).value||'';
+ const habit=custom.trim()||recHabit;if(!habit)return toast('اختار العادة الأول 🌱');
+ S.recovery={habit,start:today(),best:0,reason:(($('recReason')||{}).value||'').trim(),checkins:{},relapses:0};
+ save();render();toast('بدأنا التعافي من النهاردة، أنا معاك 🌱')}
+function recCheckin(){S.recovery.checkins[today()]=true;
+ S.recovery.best=Math.max(S.recovery.best||0,recDays());save();render();toast('ثابت النهاردة، برافو عليك 💪')}
+function recRelapse(){const r=S.recovery;r.best=Math.max(r.best||0,recDays());
+ r.relapses=(r.relapses||0)+1;r.start=today();r.checkins={};urge=false;save();render();
+ toast('وقعت؟ نبدأ من جديد، انت مش صفر 🫂')}
+const ENC={
+ 'التدخين':['النيكوتين بيخلي مخك يطلب جرعته كل شوية، والرغبة موجة بتعدي في دقايق.','بعد يوم: الأكسجين في دمك بيتحسن. بعد أسبوع: التذوق والشم بيرجعوا. بعد شهر: النفس والكحة بيقلوا.','امضغ لبان، اشرب مية، امشِ ٥ دقايق، وبعّد عن مكان التدخين المعتاد.'],
+ 'السوشيال ميديا':['كل إشعار بيدي مخك دفعة صغيرة، فبيطلب المزيد.','بعد أيام: تركيزك بيزيد. بعد أسبوعين: نومك ومزاجك بيهدوا. بعد شهر: وقتك بيرجعلك.','اقفل الإشعارات، سيب الموبايل في أوضة تانية، وافتح التطبيق في مواعيد محددة بس.'],
+ 'السهر':['جسمك ليه ساعة داخلية، والسهر بيبوظها فتصحى تعبان وتشتهي أكتر.','بعد أسبوع من النوم المنتظم: طاقتك وتركيزك بيتحسنوا بوضوح.','نام واصحى في معاد ثابت، وابعد عن الشاشة قبل النوم بساعة.'],
+ 'السكر والحلويات':['السكر بيرفع طاقتك بسرعة وينزلها بسرعة، فتطلب المزيد.','بعد أسبوع: اشتهاء الحلويات بيقل. بعد شهر: طاقتك بتثبت طول اليوم.','كُل بروتين في الفطار، وخلي بديل جاهز: فاكهة أو مكسرات.'],
+ 'الكسل والتأجيل':['مخك بيهرب من المهمة الكبيرة، مش من الشغل نفسه.','كل مرة تبدأ ٥ دقايق بس، المقاومة بتقل والعادة بتتبني.','صغّر المهمة لأصغر خطوة، واشتغل ٥ دقايق بس بمؤقت.'],
+ 'العصبية':['العصبية غالبًا تعب أو جوع أو ضغط متراكم بيطلع مرة واحدة.','مع النوم والمشي اليومي، رد فعلك بيهدى وسيطرتك بتزيد.','قبل ما ترد: اسكت ١٠ ثواني، خد نفس عميق، واشرب مية.']};
+const ENC_DEFAULT=['العادة بتتكون من محفّز وروتين ومكافأة، وكسر أي حلقة بيضعفها.','أول أسبوع هو الأصعب، وبعدها الرغبة بتقل والمخ بيبني طرق جديدة.','غيّر المكان والمحفّز، وجهّز بديل بسيط تعملُه وقت الرغبة.'];
+function recTree(){const d=Math.min(30,recDays());
+ return `<div class="tree-wrap"><div class="canopy">${Array.from({length:30},(_,i)=>
+ `<div class="leaf ${i<d?'on':''}">${i+1}</div>`).join('')}</div><div class="trunk"></div>
+ <p class="muted">شجرة تعافيك: ${d} ورقة منوّرة من ٣٠ 🌳</p></div>`}
+function reminderCard(){const h=new Date().getHours(),name=esc(S.profile.name);
+ let msg;
+ if(S.recovery&&!S.recovery.checkins[today()])msg='لسه ما أكدتش ثباتك النهاردة في التعافي 🌱 دوس «لسه ثابت» وخلّي ورقة جديدة تنوّر.';
+ else if(h<12)msg='صباح النور يا '+name+'، خطوة صغيرة واحدة بس النهاردة وكفاية 🌞';
+ else if(h<18)msg='خد نفس، اشرب كوباية مية، وكمل خطوتك على مهلك 💧';
+ else msg='قربنا نخلص اليوم يا '+name+'، راجع إنجازك وارتاح، بكرة خطوة جديدة 🌙';
+ return `<div class="card"><div class="row"><div class="moon">🔔</div>
+ <div class="bubble" style="flex:1"><b>نور بيفكرك</b><br>${msg}</div></div></div>`}
+function ritualCard(){const h=new Date().getHours(),k=today(),r=S.ritual[k]||{};
+ if(h<17){if(r.am)return `<div class="card"><h2>🌞 طقس الصباح خلص</h2>
+   <input type="text" id="amInt" placeholder="نية النهاردة: أهم خطوة عايز أعملها...">
+  <p><button class="btn" onclick="S.ritual['${k}']={...(S.ritual['${k}']||{}),am:$('amInt').value};save();render();toast('صباحك منوّر 🌞')">ابدأ يومي 🌞</button></p></div>`}
+ if(r.pm)return `<div class="card"><h2>🌙 طقس المساء خلص</h2>
+  <p class="capsule">ممتن لـ: ${esc(r.pm)}</p></div>`;
+ return `<div class="card"><h2>🌙 طقس المساء</h2>
+ <p class="muted">قبل ما تنام، افتكر حاجة حلوة من يومك.</p>
+ <input type="text" id="pmGrat" placeholder="أنا ممتن النهاردة لـ...">
+ <p><button class="btn" onclick="S.ritual['${k}']={...(S.ritual['${k}']||{}),pm:$('pmGrat').value};save();render();toast('تصبح على خير 🌙')">اختم يومي 🌙</button></p></div>`}
+function weeklyCard(){let sum=0,best=0,reads=0;
+ for(let i=0;i<7;i++){const d=daysAgo(i);
+  const dp=dayPct(d);sum+=dp;best=Math.max(best,dp);if(S.readDone[d])reads++}
+ const avg=Math.round(sum/7);
+ return `<div class="card"><h2>📊 تقرير أسبوعك</h2>
+ <div class="stats">
+ <div class="stat"><div class="num">${avg}%</div><div class="lbl">متوسط إنجازك</div></div>
+ <div class="stat"><div class="num">${best}%</div><div class="lbl">أحلى يوم</div></div>
+ <div class="stat"><div class="num">${reads} 📚</div><div class="lbl">قراءات خلصتها</div></div></div>
+ <p class="capsule">${avg>=70?'أسبوع قوي يا بطل، نسختك الجاية بتقرب 🏆':avg>=40?'أسبوع ماشي على مهله، وده كفاية، كمّل 🌱':'أسبوع هادي، والحد الأدنى بيحسب. بكرة خطوة صغيرة 🫂'}</p>
+ ${S.recovery?`<p class="muted">🌱 تعافيك: ${recDays()} يوم ثابت، و${Math.min(30,recDays())} ورقة منوّرة في شجرتك.</p>`:''}</div>`}
+function vRecovery(){const r=S.recovery;
+ if(S.pin&&!recUnlocked)return `<div class="card" style="text-align:center"><h2>🔒 التعافي مقفول</h2>
+ <p class="muted">قسمك الخاص، محدش يشوفه غيرك.</p>
+ <input id="pinIn" type="password" inputmode="numeric" placeholder="الرقم السري" style="text-align:center;max-width:220px;margin:auto">
+ <p><button class="btn" onclick="if($('pinIn').value===S.pin){recUnlocked=true;render()}else toast('الرقم مش صح 🔒')">افتح 🔓</button></p>
+ <p class="muted">نسيت الرقم؟ اكتب اسمك اللي سجلت بيه وهنشيل القفل:</p>
+ <input type="text" id="pinName" placeholder="اسمك" style="text-align:center;max-width:220px;margin:auto">
+ <p><button class="btn alt" onclick="if($('pinName').value.trim()===S.profile.name){S.pin='';recUnlocked=true;save();render();toast('اتشال القفل، اعمل رقم جديد من جوه 🔓')}else toast('الاسم مش مطابق')">استرجع القفل</button></p></div>`;
+ if(!r)return `<div class="card"><h2>🌱 التعافي</h2>
+ <p class="muted">عندك عادة غلط عايز تسيبها؟ اختارها، وقول هبدأ التعافي من النهاردة، ونور هيمشي معاك يوم بيوم. كل ده على تليفونك بس، محدش بيشوفه.</p>
+ <div class="chips">${HABITS.map(h=>`<button class="chip ${recHabit===h?'on':''}" onclick="recHabit='${h}';render()">${h}</button>`).join('')}</div>
+ <p><input type="text" id="recCustom" placeholder="أو اكتب عادتك بنفسك هنا"></p>
+ <p><input type="text" id="recReason" placeholder="أنا عايز أسيبها عشان... (سببك، هنفكرك بيه وقت الضعف)"></p>
+ <button class="btn" style="width:100%;padding:15px" onclick="startRecovery()">🌱 هبدأ التعافي من النهاردة</button>
+ <div class="card"><h3>🔒 قفل التعافي</h3>
+ ${S.pin?`<p class="muted">القفل شغال. <button class="btn alt" onclick="S.pin='';save();render();toast('اتشال القفل')">شيل القفل</button></p>`
+ :`<div class="row"><input type="password" id="pinNew" inputmode="numeric" placeholder="رقم سري من ٤ أرقام" style="flex:1">
+ <button class="btn" onclick="if($('pinNew').value.length>=4){S.pin=$('pinNew').value;recUnlocked=true;save();render();toast('اتقفل التعافي برقمك 🔒')}else toast('اكتب ٤ أرقام على الأقل')">اقفل برقم سري 🔒</button></div>`}</div>
+ <p class="muted">ده دعم ومتابعة يومية، مش علاج طبي. لو الإدمان تقيل، اطلب مساعدة مختص وانت مش لوحدك.</p></div>`;
+ const d=recDays(),best=Math.max(r.best||0,d),checked=r.checkins[today()];
+ const mile=d>=90?'🏆 ٩٠ يوم، انت بطل':d>=30?'🏅 شهر كامل من الثبات':d>=7?'🌿 أسبوع كامل، كمّل':'🌱 أول أسبوع هو الأصعب، وانت ماشي';
+ return `<div class="card"><h2>🌱 تعافيّ من ${esc(r.habit)}</h2>
+ <div class="stats">
+ <div class="stat"><div class="num">${d}</div><div class="lbl">يوم نضيف</div></div>
+ <div class="stat"><div class="num">${best}</div><div class="lbl">أحسن رقم</div></div>
+ <div class="stat"><div class="num">${Object.keys(r.checkins).length}</div><div class="lbl">يوم أكدت ثباتك</div></div></div>
+ <p class="capsule">${mile}${r.reason?'<br>سببك: '+esc(r.reason):''}</p>
+ ${recTree()}
+ ${(()=>{const e=ENC[r.habit]||ENC_DEFAULT;return `
+ <details class="card enc"><summary><span>📚 موسوعة تعافيّ: ليه الرغبة بتيجي؟</span><span>▾</span></summary>
+ <div class="inside"><p>${e[0]}</p></div></details>
+ <details class="card enc"><summary><span>🫀 جسمي بيحصل فيه إيه؟</span><span>▾</span></summary>
+ <div class="inside"><p>${e[1]}</p></div></details>
+ <details class="card enc"><summary><span>🛟 بدائل وقت الضعف</span><span>▾</span></summary>
+ <div class="inside"><p>${e[2]}</p></div></details>`})()}
+ <div class="guide-btns">
+ <button class="btn" onclick="recCheckin()">${checked?'ثابت النهاردة ✅':'لسه ثابت النهاردة 💪'}</button>
+ <button class="btn alt" onclick="urge=!urge;render()">جاتلي رغبة دلوقتي</button>
+ <button class="btn warn" onclick="if(relConfirm){relConfirm=false;recRelapse()}else{relConfirm=true;render();toast('متأكد؟ دوس تاني للتأكيد، وهنبدأ من جديد من غير لوم 🫂')}">${relConfirm?'متأكد، وقعت وهنبدأ من جديد':'وقعت النهاردة'}</button></div>
+ ${urge?`<div class="bubble" style="margin-top:14px"><b>نور معاك 🫂</b><br>
+ الرغبة دي موجة وهتعدي في دقايق. خد ٥ أنفاس عميقة، اشرب كوباية مية، وامشِ ٥ دقايق بعيد عن المكان.
+ ${r.reason?'افتكر سببك: '+esc(r.reason)+'.':''} انت وصلت لـ ${d} يوم، ما تضيعهمش عشان دقيقة.</div>`:''}
+ <div class="card"><h3>🔒 قفل التعافي</h3>
+ ${S.pin?`<p class="muted">القفل شغال برقمك السري. <button class="btn alt" onclick="S.pin='';save();render();toast('اتشال القفل')">شيل القفل</button></p>`
+ :`<div class="row"><input type="password" id="pinNew2" inputmode="numeric" placeholder="رقم سري من ٤ أرقام" style="flex:1">
+ <button class="btn" onclick="if($('pinNew2').value.length>=4){S.pin=$('pinNew2').value;recUnlocked=true;save();render();toast('اتقفل التعافي برقمك 🔒')}else toast('اكتب ٤ أرقام على الأقل')">اقفل برقم سري 🔒</button></div>`}</div>
+ ${recExtra()}
+ <p class="muted">وقعت قبل كده ${r.relapses||0} مرة، وكل مرة قمت وكملت. ده مش فشل، ده تعافي.</p></div>`}
+function vToday(){
+ const p=S.profile,k=today(),pct=dayPct(),tt=timeTheme();
+ const dayNo=Math.min(p.duration,Math.floor((new Date(k)-new Date(p.start))/864e5)+1);
+ const n=nextStep();
+ return `<div class="brandbar"><div class="row"><span class="mark">🌙</span><span class="word" dir="ltr">0.01% Daily</span></div><span class="muted" style="font-weight:800">كل يوم 0.01% النهاردة لنسخة أحسن</span></div>
+ ${riskCheck()?`<div class="card"><h3>🫂 خد بالك يا ${esc(S.profile.name)}</h3><p class="muted">نومك ومزاجك بيقولوا إن النهاردة تقيل. خففت عليك في دماغي: خطوة صغيرة واحدة تكفي، ولو جاتلك رغبة ادخل التعافي أو افضفض.</p></div>`:''}
+ <div class="card"><h3>${tt.ic} ${tt.g} يا ${esc(S.profile.name)}</h3><p class="muted">${tt.msg}.. يومك عامل إيه؟</p><div class="row">
+ <button class="chip ${S.planWord==='نشيط'?'on':''}" onclick="planDay('نشيط')">نشيط 💪</button>
+ <button class="chip ${S.planWord==='مشغول'?'on':''}" onclick="planDay('مشغول')">مشغول ⏳</button>
+ <button class="chip ${S.planWord==='تعبان'?'on':''}" onclick="planDay('تعبان')">تعبان 🫂</button>
+ <button class="chip" onclick="futureLetter()">رسالة من مستقبلك ✉️</button></div></div>
+ <div class="hero"><div style="text-align:center">
+ <div><div class="row" style="justify-content:center"><span class="avatar">${esc((p.name||'م').trim().charAt(0))}</span>
+ <div><div class="muted" style="font-size:.85rem">يومك رقم ${dayNo} من ${p.duration}</div>
+ <h1>${greet()}،<br>${esc(p.name)}</h1></div></div>
+ <p style="margin-top:10px"><span class="daychip">🔥 سلسلة ${streak()} يوم</span>
+ <span class="daychip">${streakInfo().used?'🛡️ يوم الحماية اتستخدم':'🛡️ يوم حماية جاهز'}</span></p></div>
+ <div class="big-ring" style="background:conic-gradient(#37d0c4 ${pct*3.6}deg,#123a6e 0)"><div style="background:#081831;border-radius:50%;width:146px;height:146px;display:flex;flex-direction:column;align-items:center;justify-content:center"><b>${pct}%</b><span>إنجاز النهاردة</span></div></div>
+ <p class="capsule">${pct>=100?'🌕 نور منوّرة على الآخر، فخورة بيك يا بطل 🏆':pct>=50?'🌔 نور بتكبر معاك وفرحانة بتقدمك ✨':pct>0?'🌙 نور شايفة خطواتك وبتشجعك، كمّل 🌱':'🌑 نور مستنياك تبدأ أول خطوة صغيرة 🫂'}</p>
+ <div class="stats" style="margin-top:12px">
+ <div class="stat"><div class="num">${journeyPct()}%</div><div class="lbl">عداد الرحلة الكاملة</div></div>
+ <div class="stat"><div class="num">${totalSteps()}</div><div class="lbl">خطوة خلصتها من أول يوم</div></div></div>
+ <div class="bar" style="height:14px"><i style="width:${journeyPct()}%;background:linear-gradient(90deg,#2f8cff,#37d0c4)"></i></div>
+ <p class="muted">عداد النهاردة بيتصفّر كل يوم جديد، وعداد الرحلة الكاملة عمره ما بيتصفّر، بيكبر معاك خطوة ورا خطوة.</p></div>
+ <p><button class="btn ${S.low?'alt':'warn'}" onclick="S.low=!S.low;S.lowDate=today();save();render()">${S.low?'رجّع يومي العادي':'🌙 أنا تعبان النهاردة، خفف عليا'}</button></p></div>
+ ${n?`<div class="card next-step"><h2>🎯 خطوة واحدة دلوقتي بس</h2>
+ <p class="capsule">${CATS[n.id].icon} ${n.task}</p>
+ <button class="btn" style="width:100%;padding:14px" onclick="guideDone()">خلصتها ✅</button></div>`
+ :`<div class="card next-step"><h2>🏆 خلصت كل خطوات النهاردة</h2><p class="capsule">ارتاح يا بطل، بكرة خطوة جديدة.</p></div>`}
+ ${ritualCard()}
+ <h2 style="margin:18px 4px 10px">⭕ حاجاتي اللي اخترتها</h2>
+ <div class="tile-grid">${p.cats.map(id=>{const c=CATS[id],pc=catPct(id);
+  return `<button class="cat-tile" style="border-color:${c.color}77" onclick="tab='cats';render();setTimeout(()=>{const e=document.getElementById('cat-${id}');if(e){e.scrollIntoView();e.style.outline='3px solid ${c.color}'}},50)">
+  <div class="ic">${c.icon}</div><h3>${c.name}</h3><div class="pc" style="color:${c.color}">${pc}%</div>
+  <div class="bar"><i style="width:${pc}%;background:${c.color}"></i></div></button>`}).join('')}</div>
+ <h2 style="margin:20px 4px 10px">🏙️ أماكني في مدينة ${esc(S.profile.name)}</h2>
+ <div class="hscroll">${PLACES.map(pl=>`<button class="place" onclick="tab='city';place='${pl[0]}';render();window.scrollTo(0,0)">
+  <div class="ic">${pl[1]}</div><h3>${pl[2]}</h3><div class="muted">${pl[3]}</div></button>`).join('')}</div>
+ ${(S.sleepLog[k]&&S.sleepLog[k]<6)||['😔','😫'].includes(S.mood[k])?`<div class="card"><h3>🫂 نور حاسة بيك</h3>
+ <p class="capsule">${S.sleepLog[k]&&S.sleepLog[k]<6?'نمت '+S.sleepLog[k]+' ساعات بس، فالنهاردة هنمشي بالراحة.':'مزاجك تقيل النهاردة، وده عادي.'} تحب أخفف مهام اليوم للحد الأدنى؟</p>
+ ${S.low?'<p class="muted">اليوم الخفيف شغال فعلًا 🌙</p>':`<button class="btn warn" onclick="S.low=true;S.lowDate=today();save();render()">خفف عليا النهاردة 🌙</button>`}</div>`:''}
+`;
+}
+const PLACES=[
+ ['clinic','🏥','عيادة صحتي','أدوية ومواعيد ومية ونوم'],
+ ['lab','🔬','مختبر الدهشة','معلومة علمية كل يوم'],
+ ['cinema','🎬','سينما نور','ضحك وقصص وألغاز'],
+ ['deen','🕌','عبادتي','صلاة وقرآن وأذكار'],
+ ['school','🏫','مدرستي','لغة ومهارات وقراءة'],
+ ['market','🏦','سوق فلوسي','مصروف وتوفير'],
+ ['garden','🌳','حديقة نفسيتي','هدوء وامتنان'],
+ ['home','🏠','بيتي وعيلتي','بيت وناس بنحبهم'],
+ ['recovery','🌱','التعافي','سيب عادة غلط، يوم بيوم'],
+ ['library','📚','مكتبة نور','قراءة على حسب اهتمامك']];
+const WONDER=[
+ ['مخك بيغسل نفسه وانت نايم','وقت النوم المخ بيشغّل نظام تنضيف بيطلع الفضلات اللي اتجمعت طول اليوم. عشان كده النوم مش رفاهية، ده صيانة.','Brain = مخ، Sleep = نوم'],
+ ['الأخطبوط عنده ٣ قلوب','قلبين بيضخوا الدم للخياشيم، وقلب تالت لباقي الجسم، ودمه أزرق عشان فيه نحاس بدل الحديد.','Heart = قلب، Blue = أزرق'],
+ ['الفيل بينادي صاحبه باسمه','الأفيال بتستخدم أصوات معينة لكل فرد، زي ما احنا بننادي بعض بالاسم بالظبط.','Name = اسم، Friend = صاحب'],
+ ['ليه رجلين الطير ما بتتجمدش؟','عشان الدم الدافي وهو نازل لرجلين الطير بيدفّي الدم البارد وهو طالع، فالحرارة ما بتضيعش.','Warm = دافي، Cold = بارد'],
+ ['رقصة النحل لغة كاملة','النحلة بترقص رقصة معينة تقول بيها لصحابها مكان الورد وبعده واتجاهه بالنسبة للشمس.','Dance = رقص، Flower = وردة']];
+const FUN=[
+ ['😂 نكتة','مرة واحد اشترى نضارة شمس، لبسها بالليل عشان يشوف أحلامه بوضوح.'],
+ ['🧩 لغز','إيه اللي له عين واحدة ومش بيشوف؟ ... الإبرة.'],
+ ['📖 قصة صغيرة','كان فيه بذرة صغيرة خايفة تطلع من الأرض. الشمس قالت لها: كل شجرة كبيرة بدأت بخطوة صغيرة في الضلمة.'],
+ ['😂 نكتة','واحد راح للدكتور قاله: كل ما أشرب شاي عيني توجعني. قاله: جرّب تشيل المعلقة من الكوباية.'],
+ ['🧩 لغز','إيه اللي بيزيد كل ما تاخد منه؟ ... الحفرة.']];
+const MEDTIP=['اشرب مية على مدار اليوم، ما تستناش لما تعطش قوي.','المشي ١٠ دقايق بعد الأكل بيساعد جسمك يتعامل مع السكر أحسن.','النوم المنتظم في معاد ثابت أهم من عدد الساعات لوحده.','اغسل إيدك قبل الأكل، أبسط حماية من عدوى كتير.','خد فاصل من الشاشة كل ساعة وبص بعيد ٢٠ ثانية.'];
+const LIB={
+ 'ديني':['🕌 ديني وقرآن وسيرة',[
+  ['أول ما نزل من القرآن','أول كلمة نزلت على النبي ﷺ كانت «اقرأ». بداية الرسالة كانت دعوة للعلم والقراءة، قبل أي حاجة تانية.','إيه أول كلمة نزلت من القرآن؟ اقرأ'],
+  ['بلال بن رباح','كان بلال عبدًا حبشيًا، صبر على التعذيب وهو بيقول «أحدٌ أحد»، وبقى أول مؤذن في الإسلام وصاحب مكانة عظيمة.','مين أول مؤذن في الإسلام؟ بلال بن رباح'],
+  ['سورة الكهف يوم الجمعة','قراءة سورة الكهف يوم الجمعة نور للمسلم بين الجمعتين، وفيها قصص أصحاب الكهف وصاحب الجنتين وموسى والخضر وذي القرنين.','سورة بنقراها يوم الجمعة؟ الكهف']]],
+ 'علمي':['🔬 علوم ودهشة',[
+  ['ليه السما زرقا؟','ضوء الشمس بيعدي في الهوا، والهوا بيشتت اللون الأزرق أكتر من باقي الألوان، فعينك بتشوف السما زرقا.','ليه السما زرقا؟ عشان الهوا بيشتت اللون الأزرق'],
+  ['قلبك بيشتغل وانت نايم','قلبك بيدق حوالي ١٠٠ ألف مرة في اليوم، وبيضخ آلاف اللترات من الدم من غير ما ياخد إجازة.','القلب بيدق كام مرة في اليوم تقريبًا؟ ١٠٠ ألف'],
+  ['المية أغرب مادة','المية لما بتتجمد بتتمدد وتبقى أخف، عشان كده التلج بيعوم فوق المية وبيحمي اللي عايش تحتها في الشتا.','ليه التلج بيعوم؟ عشان أخف من المية']]],
+ 'قصص':['📖 قصص وحكايات',[
+  ['البذرة والشمس','بذرة صغيرة خافت تطلع من ضلمة الأرض. الشمس قالت لها: كل شجرة عظيمة بدأت بخطوة صغيرة في الضلمة. طلعت، وبقت شجرة بتضلل على الكل.','إيه درس قصة البذرة؟ البداية الصغيرة بتعمل شجرة كبيرة'],
+  ['الحطاب والفاس','حطاب فضل يقطع بفاس تلمة وتعب. صاحبه قاله: سنّ فاسك الأول. قضى دقايق يسنها، وخلص شغله في نص الوقت.','إيه درس الحطاب؟ جهّز أداتك قبل ما تبدأ']]],
+ 'تطوير':['🌱 تطوير ذات وعادات',[
+  ['قاعدة الدقيقتين','لو الحاجة بتاخد أقل من دقيقتين، اعملها دلوقتي. ولو كبيرة، ابدأ منها بدقيقتين بس، والبداية هي أصعب جزء.','قاعدة الدقيقتين بتقول إيه؟ ابدأ بدقيقتين بس'],
+  ['العادة بتتبني بالإشارة','اربط عادتك الجديدة بحاجة بتعملها كل يوم: بعد الفطار أقرأ صفحة، بعد العشا أمشي ١٠ دقايق. الإشارة بتفكرك من غير مجهود.','ازاي تثبت عادة؟ اربطها بحاجة بتعملها كل يوم']]],
+ 'تاريخ':['🏛️ تاريخ وحضارات',[
+  ['مكتبة الإسكندرية القديمة','كانت أكبر مكتبة في العالم القديم، فيها مئات آلاف المخطوطات، وعلماء من كل الدنيا بييجوا يتعلموا فيها.','أكبر مكتبة في العالم القديم كانت فين؟ الإسكندرية'],
+  ['الأهرامات والنجوم','المصريين القدام بنوا الأهرامات بدقة مذهلة ووجّهوها مع الاتجاهات الأصلية، وربطوا حياتهم بحركة النجوم والنيل.','الأهرامات اتوجهت بدقة مع إيه؟ الاتجاهات الأصلية']]]};
+function myInterests(){if(S.interests)return S.interests;
+ const n=S.profile.needs||[],c=S.profile.cats||[],out=[];
+ if(n.includes('ديني')||c.includes('deen'))out.push('ديني');
+ if(n.includes('العلم')||c.includes('learn')||c.includes('read'))out.push('علمي');
+ out.push('قصص','تطوير');if(!out.includes('علمي'))out.push('تاريخ');
+ return out}
+function dailyRead(){const ints=myInterests(),pool=[];
+ ints.forEach(k=>(LIB[k]?LIB[k][1]:[]).forEach(it=>pool.push([LIB[k][0],...it])));
+ return pool[Math.floor(Date.now()/864e5)%pool.length]}
+function vLibrary(){const r=dailyRead(),done=S.readDone[today()];
+ return `<div class="card"><h2>📚 مكتبة نور</h2>
+ <p class="muted">مكتبتك متشكلة على اختياراتك انت. غيّر اهتماماتك أي وقت:</p>
+ <div class="chips">${Object.keys(LIB).map(k=>`<button class="chip ${myInterests().includes(k)?'on':''}" onclick="togInterest('${k}')">${LIB[k][0]}</button>`).join('')}</div>
+ <h3 style="margin-top:18px">📖 قراءة النهاردة — ٣ دقايق</h3>
+ <p class="muted">${r[0]}</p><h3>${r[1]}</h3><p class="capsule">${r[2]}</p>
+ <details class="card enc"><summary><span>🧠 سؤال صغير من اللي قريته</span><span>▾</span></summary>
+ <div class="inside"><p>${r[3]}</p></div></details>
+ <button class="btn ${done?'alt':''}" onclick="S.readDone['${today()}']=true;save();render();toast('أحسنت، قراءة النهاردة خلصت 📚')">${done?'✅ قراءة النهاردة خلصت':'خلصت القراءة ✅'}</button></div>`}
+function togInterest(k){let a=myInterests().slice();let i=a.indexOf(k);
+ i>=0?a.splice(i,1):a.push(k);if(!a.length)return toast('خلي اهتمام واحد على الأقل');
+ S.interests=a;save();render()}
+function vCity(){
+ const lit=id=>{const map={clinic:'health',deen:'deen',school:'learn',market:'money',garden:'mind',home:'home'};
+  const c=map[id];return c&&S.profile.cats.includes(c)?catPct(c):(id==='recovery'&&S.recovery?Math.min(100,recDays()*4):id==='lab'||id==='cinema'?dayPct():0)};
+ let detail='';
+ if(place==='clinic'){const k=today(),w=S.water[k]||0;
+  detail=`<div class="card"><h2>🏥 عيادة صحتي</h2>
+  <p class="capsule">💡 معلومة طبية النهاردة: ${MEDTIP[Math.floor(Date.now()/864e5)%MEDTIP.length]}</p>
+  <h3>💧 المية: ${w} كوباية</h3><div class="row">
+  <button class="btn" onclick="S.water['${k}']=(S.water['${k}']||0)+1;save();render()">شربت كوباية +١</button>
+  <button class="btn alt" onclick="S.water['${k}']=Math.max(0,(S.water['${k}']||0)-1);save();render()">نقص واحدة</button></div>
+  <h3>😴 نمت كام ساعة امبارح؟</h3><div class="chips">
+  ${[4,5,6,7,8,9].map(n=>`<button class="chip ${S.sleepLog[k]===n?'on':''}" onclick="S.sleepLog['${k}']=${n};save();render()">${n} ساعات</button>`).join('')}</div>
+  <h3>💊 أدويتي</h3>
+  ${S.meds.length?S.meds.map((m,i)=>`<div class="row" style="justify-content:space-between"><span>💊 ${esc(m.name)} — ${esc(m.time)}</span>
+   <button class="btn alt" onclick="S.meds.splice(${i},1);save();render()">حذف</button></div>`).join(''):'<p class="muted">لسه ما ضفتش أدوية. ضيف دواك ومعاده وأنا أفكرك بيه هنا.</p>'}
+  <div class="row"><input type="text" id="medName" placeholder="اسم الدوا" style="flex:2">
+  <input type="text" id="medTime" placeholder="المعاد، زي ٩ الصبح" style="flex:1">
+  <button class="btn" onclick="addMed()">ضيف</button></div>
+  <h3>🩺 أقرب معاد دكتور</h3>
+  <div class="row"><input type="text" id="docName" placeholder="دكتور إيه؟" value="${esc(S.doctor.name||'')}" style="flex:2">
+  <input type="text" id="docDate" placeholder="إمتى؟" value="${esc(S.doctor.date||'')}" style="flex:1">
+  <button class="btn" onclick="S.doctor={name:$('docName').value,date:$('docDate').value};save();toast('اتحفظ معاد الدكتور 🩺')">احفظ</button></div>
+  <p class="muted">العيادة بتنظم وتفكر وتعلّم، بس ما بتشخّصش ولا بتبدّل الدكتور.</p></div>`}
+ else if(place==='lab'){const w=WONDER[labIdx%WONDER.length];
+  detail=`<div class="card"><h2>🔬 مختبر الدهشة</h2><h3>${w[0]}</h3>
+  <p class="capsule">${w[1]}</p><p class="bubble">🇬🇧 كلمات من المعلومة: ${w[2]}</p>
+  <button class="btn" onclick="labIdx++;render()">معلومة تانية ✨</button></div>`}
+ else if(place==='cinema'){const f=FUN[funIdx%FUN.length];
+  detail=`<div class="card"><h2>🎬 سينما نور</h2><h3>${f[0]}</h3>
+  <p class="capsule">${f[1]}</p>
+  <button class="btn" onclick="funIdx++;render()">واحدة تانية 🎲</button></div>`}
+ else if(place==='recovery'){detail=vRecovery()}
+ else if(place==='library'){detail=vLibrary()}
+ else if(place==='garden'){detail=vComfort()}
+ else if(place==='school'){detail=`<div class="card"><h2>🏫 مدرستي</h2>
+ <h3>⏱️ مؤقت التركيز</h3><div class="timer" id="tm">25:00</div>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="startTimer()">ابدأ التركيز</button>
+ <button class="btn alt" onclick="stopTimer()">وقف وصفّر</button></div>
+ <h3>🎲 تحدي اليوم</h3><div class="challenge" id="chal">دوس واسحب تحدي صغير لطيف</div>
+ <p style="text-align:center"><button class="btn" onclick="challenge()">اسحب تحدي 🎲</button></p></div>`}
+ else{const p=PLACES.find(x=>x[0]===place);
+  detail=`<div class="card"><h2>${p[1]} ${p[2]}</h2><p class="capsule">${p[3]}.</p>
+  <p class="muted">المكان ده بيكبر وينوّر مع دوايرك. روح لدوايرك وكمل خطوات النهاردة.</p>
+  <button class="btn" onclick="tab='today';render()">⭕ روح لليوم</button></div>`}
+ return `<div class="hero"><h1>🏙️ مدينة ${esc(S.profile.name)}</h1>
+ <p>دي حياتك كلها في صورة واحدة يا ${esc(S.profile.name)}. كل خطوة تخلصها بتنوّر مكان.</p>
+ <div class="skyline">${[62,96,52,118,80,104].map((h,i)=>`<div class="bld" style="height:${h}%">${Array.from({length:8},(_,j)=>`<span class="win ${(i*3+j*7)%10<dayPct()/12?'on':''}"></span>`).join('')}</div>`).join('')}</div></div>
+ ${detail}
+ <div class="grid">${PLACES.map(p=>`<div class="card" style="cursor:pointer;${place===p[0]?'outline:2px solid #37d0c4':''}" onclick="place='${p[0]}';render();window.scrollTo(0,0)">
+ <div style="font-size:1.9rem">${p[1]}</div><h3>${p[2]}</h3><div class="muted">${p[3]}</div>
+ <div class="bar"><i style="width:${lit(p[0])}%;background:linear-gradient(90deg,#2f8cff,#37d0c4)"></i></div>
+ <b>${lit(p[0])}% منوّر ✨</b></div>`).join('')}</div>`;
+}
+function addMed(){let n=$('medName').value.trim(),t=$('medTime').value.trim();
+ if(!n)return toast('اكتب اسم الدوا الأول');S.meds.push({name:n,time:t||'من غير معاد'});save();render();toast('اتضاف الدوا 💊')}
+function vCats(){return `<div class="hero"><h1>دوايري ⭕</h1><p>دي الحاجات اللي اخترتها تركز عليها. تقدر تزود أو تنقص أي وقت.</p></div>
+ <div class="card"><h2>اختار دوايرك</h2><div class="chips">
+ ${Object.entries(CATS).map(([id,c])=>`<button class="chip ${S.profile.cats.includes(id)?'on':''}" onclick="togProfileCat('${id}')">${c.icon} ${c.name}</button>`).join('')}
+ </div></div><div class="grid">${S.profile.cats.map(catCard).join('')}</div>`}
+function vComfort(){
+ const cap=CAPS[Math.floor(Date.now()/864e5)%CAPS.length];
+ return `<div class="hero"><h1>طمني 🫂</h1><p>أنا جنبك، حتى في اليوم التقيل.</p></div>
+ <div class="card"><h2>💊 كبسولة اليوم</h2><p class="capsule">${cap}</p></div>
+ <div class="card"><h2>🧭 أنا تايه</h2><p class="muted">مش عارف تبدأ منين؟ هختارلك مهمة واحدة صغيرة.</p>
+ <button class="btn" onclick="lost()">اختار لي مهمة واحدة</button><p id="lostOut" class="capsule"></p></div>
+ <div class="card"><h2>🌧️ أنا واقع</h2><p class="muted">يوم وحش مش نهاية الرحلة. خد نَفَس مع الدايرة دي، وبعدين اعمل الحد الأدنى بس.</p>
+ <div class="breathe">نَفَس عميق</div>
+ <button class="btn warn" onclick="S.low=true;S.lowDate=today();save();tab='today';render()">فعّل اليوم الخفيف 🌙</button></div>
+ <div class="card"><h2>📔 يومياتي وامتناني</h2>
+ <textarea id="jr" rows="4" oninput="S.journal[today()]=this.value;save()" placeholder="اكتب ٣ نعم ممتن لها، أو فضفض براحتك...">${esc(S.journal[today()]||'')}</textarea>
+ <p><button class="btn" onclick="S.journal['${today()}']=$('jr').value;save();toast('اتحفظت يوميتك 📔')">احفظ</button></p></div>`;
+}
+function vJourney(){
+ const p=S.profile,k=today();
+ const dayNo=Math.min(p.duration,Math.floor((new Date(k)-new Date(p.start))/864e5)+1);
+ const pct=dayPct();const tree=pct>=80?'🌳':pct>=50?'🌿':pct>=20?'🌱':'🌰';
+ let dots='';for(let i=0;i<p.duration;i++){const d=new Date(p.start);d.setDate(d.getDate()+i);
+  const dk=dstr(d);const dp=dayPct(dk);const heat=dp>=100?'p100':dp>=75?'p75':dp>=50?'p50':dp>0?'p25':'';
+  dots+=`<div class="dot ${heat} ${dk===k?'today':''}">${i+1}</div>`}
+ const active=Object.keys(S.checks).filter(d=>dayPct(d)>0).length;
+ return `<div class="hero"><h1>رحلتي 🌳</h1><p>اليوم ${dayNo} من ${p.duration}، وكل يوم صغير بيكبر شجرتك.</p></div>
+ <div class="stats">
+ <div class="stat"><div class="num">${pct}%</div><div class="lbl">إنجاز اليوم</div></div>
+ <div class="stat"><div class="num">${active}</div><div class="lbl">يوم نشيط</div></div>
+ <div class="stat"><div class="num">${streak()} 🔥</div><div class="lbl">سلسلة أيام</div></div></div>
+ ${weeklyCard()}
+ <div class="card"><div class="tree">${tree}</div><h2 style="text-align:center">شجرة رحلتك</h2>
+ <p class="muted" style="text-align:center">أيام نشيطة لحد دلوقتي: ${active} يوم. النهاردة خلصت ${pct}% من دوايرك.</p></div>
+ <div class="card"><h2>🗺️ خريطة الـ ${p.duration} يوم</h2><div class="dots">${dots}</div>
+ <p class="muted">الدايرة اللي عليها إطار هي النهاردة، والخضرا أيام عملت فيها حاجة.</p></div>
+ <div class="card"><h2>🏙️ مدينتك بتنوّر</h2><div class="city">${'🏠'.repeat(Math.min(10,active))}${'🌑'.repeat(Math.max(0,10-Math.min(10,active)))}</div>
+ <p class="muted" style="text-align:center">كل يوم نشيط بينوّر بيت جديد في مدينتك.</p>
+ <p style="text-align:center"><button class="btn" onclick="shareImg()">🖼️ صورة إنجاز اليوم، شاركها</button></p></div>
+ <div class="card"><h2>💌 رسالة لنفسك في آخر الرحلة</h2>
+ <p class="muted">اكتب رسالة، وهنقفلها عليك لحد آخر يوم في رحلتك.</p>
+ <textarea id="letter" rows="3" oninput="S.letter=this.value;save()" placeholder="عزيزي أنا في المستقبل...">${esc(S.letter||'')}</textarea>
+ <p><button class="btn" onclick="S.letter=$('letter').value;save();toast('اتقفلت رسالتك لآخر الرحلة 💌')">اقفل الرسالة 💌</button></p></div>
+ <div class="card"><h2>🤝 تحدي الأسبوع مع صاحب</h2>
+ <p class="capsule">${['امشوا ٢٠ دقيقة كل يوم لمدة أسبوع 🚶','اقروا ٣ دقايق كل يوم وشاركوا معلومة 📚','ناموا بدري ربع ساعة كل يوم 😴','من غير سوشيال ميديا أول ساعة في اليوم 📵'][Math.floor(Date.now()/6048e5)%4]}</p>
+ <p class="muted">ابعت التحدي لصاحب أو حد من عيلتك، وشارك تقدمك بصورة إنجازك من غير بياناتك الخاصة.</p>
+ <button class="btn" onclick="shareImg()">🖼️ شارك تقدمي مع صاحبي</button></div>
+ <div class="card"><h2>🏅 إنجازاتك</h2><p>${active>=7?'🏅 أسبوع من الالتزام<br>':''}${active>=30?'🏆 شهر كامل<br>':''}${pct===100?'🌟 يوم كامل النهاردة<br>':''}${active===0?'لسه أول إنجاز مستنيك النهاردة 🌱':'كمّل، الإنجازات بتكبر معاك 💪'}</p></div>`;
+}
+function vMe(){const p=S.profile;return `<div class="hero topbar">${ringsLogo(58)}<div class="grow"><h1>${esc(p.name)} 👤</h1>
+ <span class="daychip">${esc(p.age)} سنة</span> <span class="daychip">رحلة ${p.duration} يوم</span></div></div>
+ <div class="stats">
+ <div class="stat"><div class="num">${dayPct()}%</div><div class="lbl">إنجاز اليوم</div></div>
+ <div class="stat"><div class="num">${streak()} 🔥</div><div class="lbl">سلسلة أيام</div></div>
+ <div class="stat"><div class="num">${p.cats.length}</div><div class="lbl">دوايري</div></div></div>
+ ${ringTiles()}
+ <div class="card"><h2>🔔 تذكيرات نور اللطيفة</h2>
+ <div class="chips">${[['morning','🌞 الصبح'],['noon','💧 الضهر'],['night','🌙 بالليل']].map(x=>
+ `<button class="chip ${S.reminders[x[0]]?'on':''}" onclick="S.reminders['${x[0]}']=!S.reminders['${x[0]}'];save();render()">${x[1]}</button>`).join('')}</div>
+ <p class="muted">تذكيرات حنينة من وقت للتاني، مش أوامر. إشعارات التليفون والتطبيق مقفول جاية في المرحلة التالتة.</p></div>
+ <div class="card"><h2>إعداداتي</h2>
+ <p><button class="btn alt" onclick="draft={...S.profile,cats:[...S.profile.cats],needs:[...(S.profile.needs||[])]};step=0;onboard()">غيّر اختياراتي من الأول</button></p>
+ <p><button class="btn alt" onclick="backup()">💾 نسخة احتياطية من بياناتي</button></p>
+ <p class="muted">بياناتك محفوظة على جهازك بس، ومحدش بيشوفها غيرك.</p></div>
+ ${weeklyCard()}<p><button class="btn alt" onclick="tab='journey';render();window.scrollTo(0,0)">🌳 شوف رحلتي وخريطة أيامي</button></p><div class="card"><h2>عن 0.01% Daily</h2><p class="muted">0.01% Daily — كل يوم خطوة. فكرته من تطبيق محمود «Mentality 0.01%»، بس معمول عشان يناسب الناس كلها: الصغير والكبير، وكل واحد يختار دوايره على قده.</p></div>`}
+function togTask(id,i,v){let k=today();S.checks[k]=S.checks[k]||{};S.checks[k][id]=S.checks[k][id]||[];
+ S.checks[k][id][i]=v;save();render();if(dayPct()===100)toast('يوم كامل يا بطل 🏆')}
+function togLow(id,v){let k=today();S.lowChecks[k]=S.lowChecks[k]||{};S.lowChecks[k][id]=v;save();render()}
+function togProfileCat(id){let c=S.profile.cats,i=c.indexOf(id);
+ if(i>=0){if(c.length===1)return toast('خلي دايرة واحدة على الأقل');c.splice(i,1)}else c.push(id);
+ save();render()}
+function lost(){let pool=[];S.profile.cats.forEach(id=>CATS[id].tasks.forEach(t=>pool.push(CATS[id].icon+' '+t)));
+ $('lostOut').textContent='ابدأ بدي بس: '+pool[Math.floor(Math.random()*pool.length)]+' 💪'}
+function backup(){let a=document.createElement('a');
+ a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S,null,2));
+ a.download='my-next-me-backup.json';a.click();toast('نزلت النسخة الاحتياطية 💾')}
+const CHAL=['كلم حد بتحبه وقوله كلمة حلوة ❤️','امشِ ١٠ دقايق في الهوا 🚶','اعمل خير صغير لحد من غير ما تقول 🤲','رتّب ركن واحد بس في أوضتك 🏠','اشرب كوباية مية كبيرة دلوقتي 💧','اكتب ٣ نعم ممتن لها 📔','ابعد عن الموبايل نص ساعة 📵','اتعلم معلومة جديدة وشاركها مع حد 💡','صلّي ركعتين أو سبّح ١٠٠ مرة 🕌','نام بدري ربع ساعة النهاردة 😴'];
+function challenge(){$('chal').textContent=CHAL[Math.floor(Math.random()*CHAL.length)]}
+let timerInt=null,timerSec=1500;
+function drawTimer(){let e=$('tm');if(e)e.textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0')}
+function startTimer(){if(timerInt)return;timerInt=setInterval(()=>{timerSec--;drawTimer();
+ if(timerSec<=0){stopTimer();toast('خلصت جلسة التركيز، برافو عليك 🏆')}},1000);toast('بدأ التركيز، انت قدها 💪')}
+function stopTimer(){clearInterval(timerInt);timerInt=null;timerSec=1500;drawTimer()}
+function shareImg(){let c=document.createElement('canvas');c.width=900;c.height=900;let x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,900,900);g.addColorStop(0,'#050b18');g.addColorStop(1,'#1b6ac9');
+ x.fillStyle=g;x.fillRect(0,0,900,900);x.fillStyle='#fff';x.textAlign='center';
+ x.font='bold 90px system-ui';x.fillText('🌙 0.01% Daily',450,200);
+ x.font='bold 64px system-ui';x.fillText(S.profile.name,450,330);
+ x.font='bold 170px system-ui';x.fillText(dayPct()+'%',450,540);
+ x.font='44px system-ui';x.fillText('من دوائر النهاردة',450,630);
+ x.fillText('كل يوم خطوة ✨',450,760);
+ let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='my-next-me-achievement.png';a.click();
+ toast('نزلت صورة إنجازك 🖼️')}
+
+function recExtra(){return `<div class="card"><h3>🏆 سجل انتصاراتك</h3><p class="muted">كل مرة قاومت رغبة دي بطولة، مش بس أيام النضافة. انتصاراتك: <b>${(S.victories||[]).length}</b></p>
+ <button class="btn alt" onclick="S.victories.push(today());save();render();toast('انتصار جديد اتسجل 🏆')">قاومت رغبة دلوقتي 💪</button></div>
+ <div class="card"><h3>🫀 جسمك بيتعافى</h3><p class="muted">${recDays()<1?'أول يوم هو أصعب يوم، وجسمك بدأ يتنفس من جديد.':recDays()<7?'أسبوعك الأول: النوم والطاقة بيبدأوا يتحسنوا.':recDays()<30?'شهرك الأول: مزاجك وتركيزك أوضح، والرغبات أضعف.':recDays()<90?'بعد شهر: عادة جديدة بتتكون، وثقتك بتكبر.':'٩٠ يوم وطالع: انت بنيت نسخة جديدة منك، حافظ عليها.'}</p></div>
+ <div class="card"><h3>✉️ رسالة منك في يوم قوتك</h3><textarea id="strongIn" rows="3" placeholder="اكتب لنفسك كلام يقويك في يوم ضعفك...">${esc(S.strongLetter||'')}</textarea>
+ <button class="btn alt" onclick="S.strongLetter=document.getElementById('strongIn').value;save();toast('اتحفظت، هتلاقيها وقت ما تحتاجها')">احفظ رسالتي</button>
+ ${S.strongLetter?`<div class="bubble">${esc(S.strongLetter)}</div>`:''}</div>`}
+function vChat(){
+ let h=`<div class="card"><h2>💬 فضفض مع صديقك AI</h2><p class="muted">أنا سامعك يا ${esc(S.profile.name)}. قول اللي في قلبك، من غير حكم ومن غير كسوف.</p>`;
+ if(!S.aiKey){
+  h+=`<p>عشان أكلمك بذكاء حقيقي، محتاج مفتاح مجاني من جوجل مرة واحدة بس:</p>
+  <p class="muted">١- افتح aistudio.google.com/apikey وسجل بحساب جوجل<br>٢- دوس Create API key وانسخ المفتاح<br>٣- الصقه هنا، هيتخزن على موبايلك بس</p>
+  <input type="password" id="aiKeyIn" placeholder="الصق المفتاح هنا">
+  <button class="btn" onclick="saveAiKey()">احفظ وابدأ الفضفضة</button></div>`;
+  return h;
+ }
+ h+=`<div id="chatBox">`;
+ if(!S.chat.length)h+=`<div class="bubble">أهلًا يا ${esc(S.profile.name)} 🌙 أنا هنا. مالك النهاردة؟</div>`;
+ S.chat.forEach(m=>{h+=`<div class="bubble" style="${m.r==='u'?'background:#2563EB;color:#fff;margin-inline-start:40px':'margin-inline-end:40px'}">${esc(m.t)}</div>`});
+ h+=`</div><textarea id="chatIn" rows="3" placeholder="اكتب اللي في قلبك..."></textarea>
+ <button class="btn" id="chatBtn" onclick="sendChat()">ابعت 💬</button>
+ <button class="btn alt" onclick="voiceVent()">🎙️ افضفض بصوتك</button>
+ <button class="btn alt" onclick="S.chat=[];save();render()">فضفضة جديدة</button>
+ <p class="muted" style="font-size:.82rem">كلامك بيروح لجوجل جيميناي عشان يرد عليك، والمفتاح والفضفضة على موبايلك. أنا صاحب يسمعك، مش بديل عن دكتور أو متخصص.</p></div>`;
+ return h;
+}
+function saveAiKey(){const v=document.getElementById('aiKeyIn').value.trim();if(v.length<10){toast('المفتاح شكله ناقص، انسخه كامل');return}S.aiKey=v;save();render();toast('تمام، أنا سامعك 💬')}
+async function sendChat(){
+ const inp=document.getElementById('chatIn');const t=inp.value.trim();if(!t)return;
+ S.chat.push({r:'u',t});save();render();
+ const btn=document.getElementById('chatBtn');if(btn){btn.disabled=true;btn.textContent='بيفكر...'}
+ const sys=`انت نور، صاحب مصري حنين جوه تطبيق 0.01% Daily. بتسمع ${S.profile.name} يفضفض. انت فاكره: إنجاز النهاردة ${todayPct()}%، رحلته ${journeyPct()}%، خلص ${totalSteps()} خطوة${S.recovery&&S.recovery.active?`، وبيتعافى من ${S.recovery.habit} وبقاله ${recDays()} يوم ثابت`:''}. رد بالعامية المصرية، قصير ودافي، من غير حكم ولا محاضرات. طمنه واسأله سؤال واحد. لو قال إنه هيؤذي نفسه، شجعه فورا يكلم حد قريب أو متخصص. انت مش دكتور.`;
+ const contents=[{role:'user',parts:[{text:sys}]},{role:'model',parts:[{text:'تمام، أنا سامعك.'}]}];
+ S.chat.slice(-12).forEach(m=>contents.push({role:m.r==='u'?'user':'model',parts:[{text:m.t}]}));
+ let reply='';
+ for(const model of ['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-2.5-flash']){
+  try{
+   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.aiKey},body:JSON.stringify({contents})});
+   const d=await r.json();
+   reply=((d.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+   if(reply)break;
+  }catch(e){}
+ }
+ if(!reply)reply='معلش يا صاحبي، النت أو المفتاح وقفوا دلوقتي. جرّب تاني، أو اتأكد إن المفتاح صح والحد المجاني لسه مخلصش.';
+ S.chat.push({r:'a',t:reply});save();render();
+ window.scrollTo(0,document.body.scrollHeight);
+}
+render();showWelcome();setTimeout(()=>document.getElementById('splash').classList.add('hide'),1700);
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
